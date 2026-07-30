@@ -1423,9 +1423,6 @@ local function radialWatchdog()
 end
 
 CreateThread(function()
-    -- The locale module is declared in fxmanifest (`ox_lib 'locale'`), which loads and
-    -- populates the dictionary before this runs. Calling lib.locale() again here would
-    -- only wipe and re-read it.
 
     loadSettings()
     moduleCall('Audio', 'SetStreamerMode', DJ.settings.streamerMode)

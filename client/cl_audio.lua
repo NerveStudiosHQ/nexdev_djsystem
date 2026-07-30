@@ -109,8 +109,6 @@ local function xsoundOn()
 end
 
 local function push(action, payload)
-    -- The xsound backend answers the audio:* actions in place of the interface.
-    -- Anything it does not claim falls through to the NUI exactly as before.
     if type(XSound) == 'table' and type(XSound.Handle) == 'function' then
         local ok, consumed = pcall(XSound.Handle, action, payload)
         if ok and consumed then return end
@@ -127,9 +125,6 @@ end
 
 local nuiAlive
 
--- True when *something* can play audio. The xsound backend does not need the
--- interface to have booted, so gating playback on NUI readiness would keep a
--- booth silent until the player first opened the panel.
 local function engineReady()
     if xsoundOn() then return true end
     return nuiAlive()
@@ -319,9 +314,6 @@ function Audio.SoundPoints(locationId)
     return normalized[locationId] or { points = EMPTY, count = 0, radius = 0.0 }
 end
 
---- Where a location's sound should be emitted from right now: the point the
---- listener hears loudest, falling back to the first configured point before the
---- solver has run. Used by the xsound backend to place a track on load.
 function Audio.Emitter(locationId)
     local runtime = runtimes[locationId]
     if runtime and runtime.emitter then return runtime.emitter, runtime.emitterRadius end
@@ -508,9 +500,6 @@ end
 local function elementPosition(runtime)
     if not runtime.uid then return 0.0 end
 
-    -- xsound can be asked where it actually is, which beats extrapolating from
-    -- the last stamp -- a buffering stream drifts from the model, and correcting
-    -- against the model would never notice.
     if xsoundOn() and type(XSound.Position) == 'function' then
         local ok, live = pcall(XSound.Position, runtime.locationId)
         if ok and finite(live) and live >= 0.0 then return live end
@@ -1161,9 +1150,6 @@ local function solveGain(runtime, location, snapshot, coords, sealed, inInterior
 
     runtime.distance = nearest
 
-    -- Where xsound should place this booth's sound. Outside every radius the
-    -- falloff is zero everywhere, so fall back to the nearest point rather than
-    -- leaving the emitter wherever it last happened to be.
     runtime.emitter = bestPoint or closestPoint
     runtime.emitterRadius = bestRadius or closestRadius
 
@@ -1183,8 +1169,6 @@ local function solveGain(runtime, location, snapshot, coords, sealed, inInterior
 
     gain = gain * masterVolume
 
-    -- Everything except the distance term. In spatial mode xsound applies its own
-    -- falloff, so this is the level it should reach at the emitter.
     runtime.flat = Utils.Clamp(gain / (best > 0.0 and best or 1.0), 0.0, 1.0)
 
     return Utils.Clamp(gain, 0.0, 1.0)
@@ -1264,9 +1248,6 @@ function Audio.Solve()
             if runtime.smoothed < SILENCE_EPSILON then runtime.smoothed = 0.0 end
             if runtime.smoothed > 1.0 then runtime.smoothed = 1.0 end
 
-            -- Spatial mode hands xsound the level at the emitter and lets it apply
-            -- the distance term, so that level needs its own ramp -- otherwise
-            -- muting, streamer mode or stepping into a car would cut rather than fade.
             if xsoundSpatial then
                 local flatTarget = target > 0.0 and num(runtime.flat, 0.0) or 0.0
                 local current = num(runtime.flatSmoothed, 0.0)
@@ -1282,8 +1263,6 @@ function Audio.Solve()
                 reconcile(locationId)
 
                 if runtime.uid then
-                    -- In spatial mode xsound owns the distance term, so it wants the
-                    -- level at the emitter rather than the level at the listener.
                     local level = xsoundSpatial and num(runtime.flatSmoothed, 0.0) or runtime.smoothed
                     local rounded = Utils.Round(level, 4)
                     if runtime.sent < 0.0 or mabs(rounded - runtime.sent) > VOLUME_EPSILON

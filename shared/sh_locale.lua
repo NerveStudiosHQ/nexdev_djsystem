@@ -1,21 +1,3 @@
--- ===========================================================================
--- nexdev_djsystem | locale loading
--- ===========================================================================
--- Makes `Config.Locale` the thing that decides which locale file is loaded.
---
--- ox_lib picks a language from its own source otherwise -- the `ox:locale`
--- convar on the server, the player's ox_lib setting on the client -- so
--- `Config.Locale` had no effect at all before this ran. This resolves the
--- config value, checks the file is actually there, and loads it explicitly on
--- both sides.
---
--- English is always the base. A translation file is merged on top of it, so a
--- partial file only falls back for the keys it is missing rather than breaking
--- the feature. That is what lets you ship a half-finished translation.
---
--- Set `Config.Locale = 'auto'` to hand the decision back to ox_lib.
--- ===========================================================================
-
 Locale = Locale or {}
 
 local DEFAULT = 'en'
@@ -25,8 +7,6 @@ local active = DEFAULT
 local requested = DEFAULT
 local loaded = false
 
---- Locale files are named by this value, so it may only ever be a plain file
---- stem -- no separators, no traversal, no extension.
 local function sanitize(value)
     if type(value) ~= 'string' then return nil end
 
@@ -41,7 +21,6 @@ local function localePath()
     return GetResourceMetadata(RESOURCE, 'locales_path', 0) or 'locales'
 end
 
---- True when locales/<key>.json exists and is not empty.
 local function fileExists(key)
     local ok, data = pcall(LoadResourceFile, RESOURCE, ('%s/%s.json'):format(localePath(), key))
     return ok and type(data) == 'string' and #data > 0
@@ -51,20 +30,15 @@ local function warnOnce(message)
     print(('[%s] ^3warn^7 %s'):format(RESOURCE, message))
 end
 
--- shared/sh_utils.lua loads after this file, so Utils.Debug does not exist yet.
 local function debug(message)
     if Config and Config.Debug then
         print(('[%s] %s'):format(RESOURCE, message))
     end
 end
 
---- Work out which locale file should actually be loaded.
---- Returns the key to load, plus the raw value that was asked for.
 function Locale.Resolve()
     local want = Config and Config.Locale
 
-    -- 'auto' defers to ox_lib: the ox:locale convar on the server, the player's
-    -- own ox_lib language on the client.
     if type(want) == 'string' and want:lower() == 'auto' then
         local key = DEFAULT
         if lib and type(lib.getLocaleKey) == 'function' then
@@ -85,14 +59,10 @@ function Locale.Resolve()
     return clean or DEFAULT, want
 end
 
---- Load the resolved locale into ox_lib's dictionary.
 function Locale.Load()
     local key, raw = Locale.Resolve()
     requested = key
 
-    -- English is loaded unconditionally by ox_lib as the base, so it never needs
-    -- the existence check -- but if it is missing the whole file is missing and
-    -- that is worth saying out loud rather than warning once per string.
     if key ~= DEFAULT and not fileExists(key) then
         warnOnce(('no locales/%s.json in this resource -- falling back to %s.'):format(key, DEFAULT))
         key = DEFAULT
@@ -111,9 +81,6 @@ function Locale.Load()
         return false
     end
 
-    -- lib.locale() reads locales/en.json first and merges the requested language
-    -- over the top, then flattens and resolves ${placeholders}. Accessing it is
-    -- also what defines the global locale() translator every tr() helper uses.
     local ok, err = pcall(lib.locale, key)
     if not ok then
         warnOnce(('locales/%s.json could not be parsed (%s) -- check it is valid JSON.')
@@ -133,14 +100,10 @@ function Locale.Load()
     return true
 end
 
---- The locale that is actually in use, which is not always the one that was asked
---- for -- a missing file falls back to English.
 function Locale.Active() return active end
 function Locale.Requested() return requested end
 function Locale.Ready() return loaded end
 
---- Translate a key, falling back to the supplied English string. This is the one
---- place that knows ox_lib's translator is a global called `locale`.
 function Locale.Get(key, fallback, ...)
     local translate = _G.locale
 

@@ -45,8 +45,6 @@ local function toVec3(value)
     return nil
 end
 
--- ox_lib's translator is a global also called `locale`, which this helper shadows by name,
--- so it has to be reached through _G or the call would recurse into this function.
 local function locale(key, ...)
     local translate = _G.locale
 
@@ -152,8 +150,6 @@ end
 function Booth.OpenSettings(locationId)
     if type(locationId) ~= 'string' then return false end
 
-    -- Opens the booth manager on its list rather than jumping straight to this booth;
-    -- Admin.Open takes no target.
     if type(Admin) == 'table' and type(Admin.Open) == 'function' then
         local ok, opened = pcall(Admin.Open)
         if ok and opened then return true end
