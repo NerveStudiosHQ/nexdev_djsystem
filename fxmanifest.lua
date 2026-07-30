@@ -7,10 +7,6 @@ author 'NEX.dev (donk)'
 description 'Synchronised positional DJ system with YouTube + direct media playback, club effects, soundboard, playlists and an in-game location creator.'
 version '1.0.0'
 
--- The locale module is loaded by shared/sh_locale.lua rather than declared here, because
--- `ox_lib 'locale'` picks the language from ox_lib's own source (the ox:locale convar, the
--- player's ox_lib setting) and would ignore Config.Locale.
-
 ui_page 'web/dist/index.html'
 
 shared_scripts {
@@ -58,4 +54,5 @@ files {
 dependencies {
     'ox_lib',
     'oxmysql',
+    -- 'xsound',
 }
