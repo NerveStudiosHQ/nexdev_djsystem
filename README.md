@@ -1315,6 +1315,7 @@ nexdev_djsystem/
     sv_state.lua               State — authoritative playback state and sync
     sv_main.lua                every callback, command and lifecycle hook
     sv_playlists.lua           Playlists — playlist CRUD
+    version_check.lua          update notifier against the public versions repo
   web/
     package.json vite.config.js tailwind.config.js postcss.config.js index.html
     bun.lock                  committed, so every build resolves the same tree
