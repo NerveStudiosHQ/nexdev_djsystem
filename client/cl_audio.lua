@@ -87,7 +87,7 @@ local function minRadius() return mmax(audioCfg('minDistance', 2.0), 0.5) end
 local function maxRadius() return mmax(audioCfg('maxDistance', 120.0), minRadius()) end
 
 local function listenerPed()
-    local ped = lib and lib.cache and lib.cache.ped
+    local ped = cache and cache.ped
     if type(ped) == 'number' and ped ~= 0 and DoesEntityExist(ped) then return ped end
     return PlayerPedId()
 end
@@ -98,7 +98,7 @@ local function listenerCoords()
         return GetEntityCoords(ped)
     end
 
-    local cached = toVec3(lib and lib.cache and lib.cache.coords)
+    local cached = toVec3(cache and cache.coords)
     if cached then return cached end
 
     return vec3(0.0, 0.0, 0.0)
@@ -355,7 +355,7 @@ function Audio.AudibleRadius(locationId)
 end
 
 local function vehicleIsSealed()
-    local vehicle = lib and lib.cache and lib.cache.vehicle
+    local vehicle = cache and cache.vehicle
     if type(vehicle) ~= 'number' or vehicle == 0 then
         local ped = listenerPed()
         if not IsPedInAnyVehicle(ped, false) then return false end
