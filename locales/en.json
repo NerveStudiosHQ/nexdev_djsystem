@@ -117,6 +117,7 @@
   "creator.new_location": "Create a new location",
   "creator.edit_location": "Edit an existing location",
   "creator.place_booth": "Place the booth",
+  "creator.place_hint": "[E] Confirm  •  [Q]/[R] Rotate  •  [Backspace] Cancel",
   "creator.place_booth_desc": "Move to where the booth should stand, then confirm.",
   "creator.confirm_placement": "Confirm placement",
   "creator.cancel": "Cancel",
