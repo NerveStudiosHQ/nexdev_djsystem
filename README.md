@@ -103,13 +103,15 @@ ones you do not want.
 - Every stored track is re-validated on the way out, so a row edited by hand in the database
   cannot smuggle a blocked host back into playback.
 
-**Location creator**
+**Booth manager**
 
-- `/djcreate` builds a whole booth in game: ghost-prop placement, prop picker, sound point
-  placement with live radius rings, effect emitter placement, audio profile, permissions,
-  lighting preset and blip.
-- `/djedit` opens a facet menu so a single field can be changed without answering ten dialogs.
-- `/djdelete` removes a database location. Config locations are not deletable in game.
+- `/djbooths` builds and edits a whole booth in game from the interface itself: anchor and prop
+  placement, sound points, effect emitters, audio profile, permissions, lighting preset and blip.
+- Everything placed in the world is placed from where you stand, so you can walk the venue while
+  you build it.
+- Adding, editing and deleting all happen in the one panel. Config locations can be edited (which
+  writes an overriding database copy) but not deleted in game.
+- Saving pushes to every client immediately — no restart.
 
 **Interface**
 
@@ -285,7 +287,7 @@ Add them to `server.cfg`:
 ## Full control of the DJ system
 add_ace group.admin nexdev_djsystem.admin allow
 
-## The in-game location creator (/djcreate, /djedit, /djdelete)
+## The in-game booth manager
 add_ace group.admin nexdev_djsystem.creator allow
 ```
 
@@ -439,47 +441,41 @@ Blip sprite and colour ids: <https://docs.fivem.net/docs/game-references/blips/>
 Booth and speaker props must exist on the client or the prop simply will not spawn — the
 interaction still works.
 
-### Via `/djcreate`
+### Via the booth manager
 
-Requires `nexdev_djsystem.creator` (or `nexdev_djsystem.admin`). The wizard runs ten steps:
+`/djbooths` opens the in-game booth manager, which is the interface's own admin surface rather
+than a dialog wizard. `/djcreate`, `/djedit`, `/djdelete` and `/djcreator` are aliases for the
+same panel. Requires `nexdev_djsystem.creator` (or `nexdev_djsystem.admin`).
 
-1. **Identity** — location id and display name.
-2. **Anchor** — a ghost prop hangs off the gameplay camera.
-   **W/S** height · **Q/E** heading · **scroll** reach · **G** ground snap · **left shift** for
-   coarse steps · **Enter** confirm · **Backspace** cancel.
-3. **Booth prop** — a picker over `Config.BoothModels`; the ghost respawns on every selection so
-   you see each prop land. "No prop" keeps the interaction without spawning anything, for MLOs
-   that already contain a booth.
-4. **Sound points** — **E** adds one where you stand, **Del** removes the nearest, **scroll**
-   resizes the highlighted one, **Enter** finishes. Each point is drawn with its audible radius
-   as a ground disc.
-5. **Effect emitters** — same loop plus **Tab** to switch emitter type (light, laser, smoke,
-   spark, any). Each emitter draws a heading indicator so you can see which way a beam sweeps.
-6. **Audio** — falloff curve, audible range, starting volume, DJ volume ceiling, in-vehicle
-   volume, indoor boost.
-7. **Permissions** — access mode, jobs, gangs, ace principal, identifiers, and the five
-   per-action tiers.
-8. **Lighting** — one of `Config.EffectPresets`, or keep the current rig.
-9. **Blip** — enabled, sprite, colour, scale.
-10. **Confirm** — a summary dialog, then the save.
+It lists every location the server knows about, config and database alike, and edits them in
+four tabs:
 
-Related commands: `/djedit [id]` opens the same steps individually from a facet menu (omit the id
-for a picker), `/djdelete [id]` deletes a database location, `/djcreator` opens a root menu with
-all three. `ox_target` also offers an "edit location" option on a booth to admins.
+- **Identity** — id, display name, the anchor, and the booth prop (or no prop, for MLOs that
+  already contain a booth).
+- **Audio** — falloff curve, audible range, starting volume, DJ volume ceiling, in-vehicle
+  volume, indoor boost, and the sound point list.
+- **Access** — mode, jobs, gangs, identifiers, ace principal, and the five per-action tiers.
+- **Effects** — lighting preset and the effect emitter list.
+
+Placing anything in the world — the anchor, the booth prop, a sound point, an effect emitter —
+hands control back to the game so you stand where you want it and confirm. `ox_target` also
+offers an "edit location" option on a booth to admins, which opens the manager.
+
+Saving pushes to every client immediately. No restart, no `/djreload`.
 
 Two things worth knowing about the editor:
 
 - Editing a **config** location is allowed. Saving writes a database copy that overrides the file
-  entry from then on; the wizard says so when you open it.
+  entry from then on; the manager marks which is which.
 - The editor **cannot pre-fill jobs, gangs, identifier lists or the ace principal** for an
   existing location. Those four fields are server-side access control and are stripped from the
-  location list before it reaches any client, so the dialog starts blank and anything left blank
-  is saved blank. The access mode and the per-action tiers do survive.
+  location list before it reaches any client, so they start blank and anything left blank is
+  saved blank. The access mode and the per-action tiers do survive.
 
-Everything the creator does is UX. `nexdev_djsystem:sv:locationSave` and `nexdev_djsystem:sv:locationDelete`
-are gated server side by `Perm.CanCreate` / `Perm.CanDelete` and re-validated against the
-canonical location validator. A player who bypasses the client-side checks reaches exactly the
-same refusal, one rate-limit token poorer.
+Everything the manager does is UX. `nexdev_djsystem:sv:locationSave` and
+`nexdev_djsystem:sv:locationDelete` are gated server side by `Perm.CanCreate` / `Perm.CanDelete`
+and re-validated against the canonical location validator. A player who bypasses the
+client-side checks reaches exactly the same refusal, one rate-limit token poorer.
 
 ---
 
@@ -1057,7 +1053,7 @@ track duration, 512 byte URLs, 120 character titles, 48 character names.
 3. **Distance.** `Config.TargetDistance` defaults to 2.0 m — you have to be close.
 4. **`booth.spawn = false`.** With no prop there is no entity to target, so the resource
    registers a box zone at the anchor instead. If the anchor is inside geometry or a metre off,
-   the zone is unreachable. Nudge the anchor with `/djedit`.
+   the zone is unreachable. Nudge the anchor in the booth manager.
 5. **The prop failed to stream.** A model name that is not on the client cannot spawn, and
    `addLocalEntity` then has nothing to attach to. Check the model name against
    `Config.BoothModels`, and use `Config.Debug = true` to log the failure.
@@ -1103,17 +1099,21 @@ An `ox_lib` radial submenu also appears while you are standing at a booth you ar
 barred from, with entries for opening the panel, skipping the track, stopping the music and
 toggling streamer mode.
 
-### Creator commands
+### Booth manager commands
 
 All require `nexdev_djsystem.creator` or `nexdev_djsystem.admin` (enforced on the server when the save or
 delete callback fires).
 
 | Command | Description |
 |---|---|
-| `/djcreate` | Build a new location from scratch. |
-| `/djedit [id]` | Edit an existing location. Omit the id for a picker. |
-| `/djdelete [id]` | Delete a database-backed location. Omit the id for a picker. |
-| `/djcreator` | Root menu with all three of the above. |
+| `/djbooths` | Open the booth manager. Adding, editing and deleting all happen in it. |
+| `/djcreate` | Alias of `/djbooths`. |
+| `/djedit` | Alias of `/djbooths`. |
+| `/djdelete` | Alias of `/djbooths`. |
+| `/djcreator` | Alias of `/djbooths`. |
+
+These are client commands. They take no arguments — the manager lists every location and you
+pick one.
 
 ### Admin commands
 
@@ -1224,7 +1224,7 @@ another resource):
 
 - Shared: `Config`, `Utils`, `Validation`, `Framework`
 - Server: `Sec`, `Perm`, `DB`, `State`, `Playlists`
-- Client: `DJ` (the state store), `NUI`, `Audio`, `Booth`, `Effects`, `SoundPoints`, `Creator`
+- Client: `DJ` (the state store), `NUI`, `Audio`, `Booth`, `Effects`, `SoundPoints`, `Admin`
 
 One server hook is worth knowing about if you are wiring this into your own admin tooling:
 `Sec.SetBanAdapter(fn)` registers the function the strike escalation calls when
@@ -1324,7 +1324,7 @@ nexdev_djsystem/
     cl_booth.lua               booth props, ox_target, ox_lib points fallback
     cl_effects.lua             lights, lasers, smoke, sparks, strobe renderer
     cl_soundpoints.lua         sound point registry, speaker props, debug draw
-    cl_creator.lua             in-game location creator and editor
+    cl_admin.lua               in-game booth manager (NUI admin surface)
   server/
     sv_framework.lua           server framework bridge
     sv_security.lua            Sec — rate limits, validation, strikes, tokens, logging
