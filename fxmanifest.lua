@@ -24,6 +24,7 @@ client_scripts {
     'client/cl_framework.lua',
     'client/cl_main.lua',
     'client/cl_nui.lua',
+    'client/cl_xsound.lua',
     'client/cl_audio.lua',
     'client/cl_booth.lua',
     'client/cl_effects.lua',

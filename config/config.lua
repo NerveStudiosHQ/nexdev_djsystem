@@ -108,6 +108,36 @@ Config.StreamerModeDefault = false
 -- -------------------------------------------------------------------------------------------
 -- Audio
 -- -------------------------------------------------------------------------------------------
+-- Which engine actually plays the audio.
+--
+--   'auto'   -> use xsound when the resource is running, otherwise the built-in engine
+--   'xsound' -> always use xsound (logs a warning and falls back if it is not running)
+--   'nui'    -> always use the built-in engine
+--
+-- Both engines are driven by the same authoritative server state. Only the playback layer
+-- changes; the queue, permissions, sync clock and every config value below behave identically.
+Config.AudioBackend = 'auto'
+
+Config.XSound = {
+    -- Resource name to talk to. Change only if you renamed the resource.
+    resource = 'xsound',
+
+    -- true  -> xsound places the sound in the world and applies its own distance falloff.
+    --          Real stereo positioning; the curve is xsound's, not Config.Audio.defaultFalloff.
+    -- false -> the sound is played flat and this resource applies its own gain, so the three
+    --          falloff curves, multi-sound-point "loudest wins" and per-location tuning behave
+    --          exactly as they do on the built-in engine. No stereo panning.
+    spatial = true,
+
+    -- Milliseconds to wait for a track to actually start before giving up on seeking it to the
+    -- server's play position. Streams that need buffering can take a moment.
+    startTimeout = 10000,
+
+    -- Beat-reactive lighting needs an energy signal. xsound does not expose one, so it is
+    -- synthesised at this tempo while a track is playing. Set to 0 to leave the lights static.
+    beatBpm = 120,
+}
+
 Config.Audio = {
     -- Distance attenuation curve used when a location does not specify one.
     --   'linear'      -> gain = 1 - d/range              (even, predictable)
