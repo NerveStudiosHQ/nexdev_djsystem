@@ -3,10 +3,6 @@ import { createPortal } from 'react-dom';
 import { cx } from './cx.js';
 import { getUiPosScale, getUiScale, getUiZoom } from '../../lib/scale.js';
 
-// The tooltip renders into document.body rather than next to its trigger. The panel, the
-// deck and several cards are `overflow-hidden`, and an absolutely positioned child cannot
-// escape that no matter how high its z-index is -- which is what made tooltips near a
-// container edge appear sliced off.
 const GAP = 8;
 const EDGE = 8;
 const ARROW = 8;
@@ -14,8 +10,6 @@ const ARROW_INSET = 14;
 
 const OPPOSITE = { top: 'bottom', bottom: 'top', left: 'right', right: 'left' };
 
-// A rotate-45 square shows two of its four edges depending on which way it points. Drawing
-// all four is what produced the little boxed-in corner sitting against the tooltip body.
 const ARROW_EDGES = {
   top: 'border-r border-b',
   bottom: 'border-l border-t',
@@ -76,7 +70,6 @@ export function Tooltip({
     const posScale = getUiPosScale();
     const zoom = getUiZoom();
 
-    // Everything below is in the same zoomed space getBoundingClientRect reports in.
     const vw = (window.innerWidth * scale) / zoom;
     const vh = (window.innerHeight * scale) / zoom;
 
@@ -93,7 +86,6 @@ export function Tooltip({
       right: rect.right + gap + tip.width <= vw - edge
     };
 
-    // Flip to the other side when the preferred one would run off screen.
     let side = placement;
     if (!room[side] && room[OPPOSITE[side]]) side = OPPOSITE[side];
 
@@ -108,14 +100,11 @@ export function Tooltip({
       left = side === 'left' ? rect.left - gap - tip.width : rect.right + gap;
     }
 
-    // Keep the whole box on screen even after flipping.
     const maxLeft = Math.max(edge, vw - tip.width - edge);
     const maxTop = Math.max(edge, vh - tip.height - edge);
     const finalLeft = Math.min(Math.max(left, edge), maxLeft);
     const finalTop = Math.min(Math.max(top, edge), maxTop);
 
-    // The arrow tracks the trigger, not the clamped box, so a tooltip pushed sideways
-    // still points at the thing it belongs to.
     const inset = ARROW_INSET * scale;
     let arrow;
 
@@ -186,10 +175,6 @@ export function Tooltip({
                 'pointer-events-none block max-w-[236px] rounded-lg px-2.5 py-1.5',
                 'text-xs font-medium leading-snug text-text-hi',
                 'border shadow-panel',
-                // Deliberately opaque. The old surface was 95% opaque with a
-                // backdrop-blur behind it, which bought almost nothing visually and
-                // cost a composited layer whose square corners showed through the
-                // rounded ones in CEF.
                 tone === 'danger' ? 'border-danger/40 bg-[#2a1218]' : 'border-white/10 bg-bg-900',
                 'transition-opacity duration-150 ease-swift',
                 ready ? 'opacity-100' : 'opacity-0',

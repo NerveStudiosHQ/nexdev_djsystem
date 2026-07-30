@@ -80,8 +80,6 @@ export default {
       fontSize: {
         '2xs': ['11px', { lineHeight: '14px' }]
       },
-      // z-overlay, z-toast and z-modal were used in the components but never defined here,
-      // so Tailwind emitted nothing for them and those elements had no stacking order at all.
       zIndex: {
         base: '0',
         raised: '10',
