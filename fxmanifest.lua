@@ -3,7 +3,7 @@ game 'gta5'
 lua54 'yes'
 
 name 'nexdev_djsystem'
-author 'NexDev'
+author 'NEX.dev (donk)'
 description 'Synchronised positional DJ system with YouTube + direct media playback, club effects, soundboard, playlists and an in-game location creator.'
 version '1.0.0'
 
