@@ -7,6 +7,10 @@ author 'NEX.dev (donk)'
 description 'Synchronised positional DJ system with YouTube + direct media playback, club effects, soundboard, playlists and an in-game location creator.'
 version '1.0.0'
 
+-- Loads ox_lib's locale module and reads locales/<lang>.json on both sides before any of
+-- our scripts run, so the global `locale()` is always there when a string is translated.
+ox_lib 'locale'
+
 ui_page 'web/dist/index.html'
 
 shared_scripts {
@@ -48,6 +52,7 @@ server_scripts {
 files {
     'web/dist/index.html',
     'web/dist/**/*',
+    'locales/*.json',
 }
 
 dependencies {
