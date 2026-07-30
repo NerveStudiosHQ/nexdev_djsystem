@@ -1,0 +1,124 @@
+export default {
+  content: ['./index.html', './src/**/*.{js,jsx}'],
+  theme: {
+    extend: {
+      colors: {
+        white: 'rgb(var(--ox-accent-rgb, 255 255 255) / <alpha-value>)',
+        'accent-fg': 'rgb(var(--ox-accent-fg, 9 9 11) / <alpha-value>)',
+        zinc: {
+          100: '#e4e5e8',
+          200: '#c1c2c5',
+          300: '#c1c2c5',
+          400: '#909296',
+          500: '#6b6e75',
+          600: '#5c5f66',
+          700: '#373a40',
+          800: '#2c2e33',
+          900: '#1a1b1e'
+        },
+        ox: {
+          bg: '#141517',
+          surface: '#1a1b1e',
+          card: '#25262b',
+          elevated: '#2c2e33',
+          hover: '#2c2e33',
+          active: '#373a40',
+          border: '#2c2e33',
+          'border-light': '#373a40',
+          'border-bright': '#5c5f66',
+          dim: '#909296',
+          muted: '#909296',
+          subtle: '#c1c2c5',
+          text: '#c1c2c5',
+          bright: 'rgb(var(--ox-accent-rgb, 255 255 255) / <alpha-value>)',
+          accent: 'rgb(var(--ox-accent-rgb, 255 255 255) / <alpha-value>)',
+          'accent-dim': '#25262b',
+          'accent-glow': '#373a40',
+          danger: '#f87171',
+          'danger-dim': '#2b1d1f',
+          'danger-glow': '#6e3a3e',
+          success: '#4ade80',
+          warn: '#fbbf24'
+        },
+
+        bg: {
+          900: '#141517',
+          800: '#1a1b1e',
+          700: '#25262b',
+          600: '#2c2e33'
+        },
+        line: '#2c2e33',
+        text: {
+          hi: '#e4e5e8',
+          mid: '#c1c2c5',
+          lo: '#909296'
+        },
+        accent: 'rgb(var(--ox-accent-rgb, 255 255 255) / <alpha-value>)',
+        ok: '#4ade80',
+        warn: '#fbbf24',
+        danger: '#f87171'
+      },
+      fontFamily: {
+        sans: [
+          'Google Sans',
+          'Google Sans Text',
+          'Product Sans',
+          'system-ui',
+          '-apple-system',
+          'Segoe UI',
+          'Roboto',
+          'sans-serif'
+        ],
+        mono: ['Google Sans', 'Google Sans Text', 'system-ui', 'sans-serif']
+      },
+      borderRadius: {
+        ox: '8px',
+        'ox-lg': '12px',
+        'ox-sm': '6px',
+        xl2: '12px'
+      },
+      fontSize: {
+        '2xs': ['11px', { lineHeight: '14px' }]
+      },
+      boxShadow: {
+        panel: '0 20px 60px rgba(0,0,0,0.65)',
+        modal: '0 20px 60px rgba(0,0,0,0.65)',
+        card: '0 1px 3px rgba(0,0,0,0.35)',
+        'card-hover': '0 14px 30px -16px rgba(0,0,0,0.70)',
+        glass: '0 20px 60px rgba(0,0,0,0.65)'
+      },
+      keyframes: {
+        'fade-in': { from: { opacity: '0' }, to: { opacity: '1' } },
+        'slide-up': {
+          from: { opacity: '0', transform: 'translateY(12px)' },
+          to: { opacity: '1', transform: 'translateY(0)' }
+        },
+        'scale-in': {
+          from: { opacity: '0', transform: 'scale(0.94)' },
+          to: { opacity: '1', transform: 'scale(1)' }
+        },
+        float: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-4px)' }
+        },
+        'eq-bar': {
+          '0%, 100%': { transform: 'scaleY(0.22)' },
+          '35%': { transform: 'scaleY(0.78)' },
+          '50%': { transform: 'scaleY(1)' },
+          '70%': { transform: 'scaleY(0.5)' }
+        }
+      },
+      animation: {
+        'fade-in': 'fade-in 0.18s ease-out',
+        'slide-up': 'slide-up 0.30s cubic-bezier(0.16, 1, 0.3, 1)',
+        'scale-in': 'scale-in 0.26s cubic-bezier(0.16, 1, 0.3, 1)',
+        float: 'float 3s ease-in-out infinite'
+      },
+      transitionTimingFunction: {
+        'out-expo': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        swift: 'cubic-bezier(0.16, 1, 0.3, 1)'
+      }
+    }
+  },
+  plugins: []
+};

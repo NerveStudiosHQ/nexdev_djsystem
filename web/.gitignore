@@ -1,0 +1,28 @@
+node_modules/
+.vite/
+.cache/
+*.local
+*.log
+bun-debug.log*
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# dist/ is deliberately NOT ignored.
+#
+# fxmanifest.lua declares `ui_page 'web/dist/index.html'` and streams `web/dist/**/*`,
+# so the build output is part of what ships to clients. A server that clones this
+# repo without dist/ present will start the resource with no interface at all.
+#
+# Rebuild it with:
+#   cd web && bun install && bun run build
+#
+# bun.lock is committed on purpose so everyone resolves the same dependency tree.
