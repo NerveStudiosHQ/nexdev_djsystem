@@ -8,8 +8,18 @@ Config = {}
 -- and effect emitters. Leave false on a live server.
 Config.Debug = false
 
--- ox_lib locale key. Must match a file in locales/ (locales/en.json ships by default).
--- Falls back to 'en' automatically if the file is missing.
+-- Language for every string this resource displays. Must match a file in locales/ --
+-- 'fr' loads locales/fr.json. Only locales/en.json ships.
+--
+-- English is always loaded as the base and your file is merged over the top, so a partial
+-- translation only falls back for the keys it does not define. Copy locales/en.json, rename
+-- it, and translate as much as you want.
+--
+-- A missing or malformed file logs one warning at startup and falls back to 'en' rather
+-- than breaking a feature.
+--
+-- Set to 'auto' to use ox_lib's own language instead: the `ox:locale` convar on the server,
+-- and each player's ox_lib language setting on the client.
 Config.Locale = 'en'
 
 -- Framework detection.
