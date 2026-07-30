@@ -7,9 +7,9 @@ author 'NEX.dev (donk)'
 description 'Synchronised positional DJ system with YouTube + direct media playback, club effects, soundboard, playlists and an in-game location creator.'
 version '1.0.0'
 
--- Loads ox_lib's locale module and reads locales/<lang>.json on both sides before any of
--- our scripts run, so the global `locale()` is always there when a string is translated.
-ox_lib 'locale'
+-- The locale module is loaded by shared/sh_locale.lua rather than declared here, because
+-- `ox_lib 'locale'` picks the language from ox_lib's own source (the ox:locale convar, the
+-- player's ox_lib setting) and would ignore Config.Locale.
 
 ui_page 'web/dist/index.html'
 
@@ -19,6 +19,7 @@ shared_scripts {
     'config/locations.lua',
     'config/effects.lua',
     'config/soundboard.lua',
+    'shared/sh_locale.lua',
     'shared/sh_utils.lua',
     'shared/sh_validation.lua',
     'shared/sh_framework.lua',
