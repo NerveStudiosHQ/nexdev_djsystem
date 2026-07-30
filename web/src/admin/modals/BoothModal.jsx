@@ -48,7 +48,14 @@ function blankBooth() {
     heading: 0,
     booth: { model: '', spawn: true, heading: 0 },
     soundPoints: [],
-    audio: { falloff: 'linear', distance: 30, volume: 0.5, maxVolume: 1 },
+    audio: {
+      falloff: 'linear',
+      distance: 30,
+      volume: 0.5,
+      maxVolume: 1,
+      vehicleMuffle: 0.4,
+      indoorBoost: 1.15
+    },
     permissions: { mode: 'open', jobs: {}, gangs: {}, identifiers: [], ace: '' },
     effectPoints: [],
     soundboard: true,
@@ -464,6 +471,36 @@ export default function BoothModal({ open, booth, onClose }) {
                     step={0.01}
                     format={(v) => `${Math.round(v * 100)}%`}
                     onChange={(v) => patchAudio({ volume: v })}
+                  />
+                  <Slider
+                    label="Volume ceiling"
+                    icon={FiVolume2}
+                    value={draft.audio.maxVolume}
+                    min={0}
+                    max={1}
+                    step={0.01}
+                    format={(v) => `${Math.round(v * 100)}%`}
+                    onChange={(v) => patchAudio({ maxVolume: v })}
+                  />
+                  <Slider
+                    label="In a vehicle"
+                    icon={FiVolume2}
+                    value={draft.audio.vehicleMuffle}
+                    min={0}
+                    max={1}
+                    step={0.01}
+                    format={(v) => `${Math.round(v * 100)}%`}
+                    onChange={(v) => patchAudio({ vehicleMuffle: v })}
+                  />
+                  <Slider
+                    label="Indoor boost"
+                    icon={FiVolume2}
+                    value={draft.audio.indoorBoost}
+                    min={0.5}
+                    max={2}
+                    step={0.01}
+                    format={(v) => `${v.toFixed(2)}x`}
+                    onChange={(v) => patchAudio({ indoorBoost: v })}
                   />
                 </div>
 
