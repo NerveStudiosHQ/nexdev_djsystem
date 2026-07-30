@@ -1,0 +1,446 @@
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src:
+    local('Google Sans Light'),
+    local('Product Sans Light'),
+    url('https://fonts.cdnfonts.com/s/14955/ProductSans-Light.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src:
+    local('Google Sans'),
+    local('Product Sans'),
+    url('https://fonts.cdnfonts.com/s/14955/ProductSans-Regular.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src:
+    local('Google Sans Medium'),
+    local('Product Sans Medium'),
+    url('https://fonts.cdnfonts.com/s/14955/ProductSans-Medium.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src:
+    local('Google Sans SemiBold'),
+    local('Product Sans Bold'),
+    url('https://fonts.cdnfonts.com/s/14955/ProductSans-Bold.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src:
+    local('Google Sans Bold'),
+    local('Product Sans Bold'),
+    url('https://fonts.cdnfonts.com/s/14955/ProductSans-Bold.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Google Sans Text';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src:
+    local('Google Sans Text'),
+    local('Product Sans'),
+    url('https://fonts.cdnfonts.com/s/14955/ProductSans-Regular.woff') format('woff');
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ox-accent-rgb: 124 92 255;
+  --ox-accent-fg: 255 255 255;
+  --ui-scale: 1;
+}
+
+html {
+  color-scheme: normal !important;
+}
+
+html,
+body,
+#root {
+  background: transparent !important;
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Google Sans', 'Google Sans Text', 'Product Sans', system-ui, -apple-system,
+    'Segoe UI', Roboto, sans-serif;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #c1c2c5;
+  user-select: none;
+  overflow: hidden;
+  letter-spacing: -0.006em;
+}
+
+#root {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+#root > * {
+  pointer-events: auto;
+}
+
+p {
+  margin: 0;
+}
+
+::selection {
+  background: rgb(var(--ox-accent-rgb) / 0.25);
+  color: #fafafa;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #373a40;
+  border-radius: 2px;
+  transition: background 0.15s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #5c5f66;
+}
+.scrollbar-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+input,
+textarea,
+select {
+  background: transparent;
+  outline: none;
+  color: inherit;
+  font-family: inherit;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #5c5f66;
+}
+
+@layer components {
+  .ox-panel {
+    position: relative;
+    border-radius: 12px;
+    background: #1a1b1e;
+    border: 1px solid #2c2e33;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+  }
+
+  .ox-card {
+    border-radius: 8px;
+    border: 1px solid #373a40;
+    background: #25262b;
+    transition: border-color 180ms ease, background-color 180ms ease;
+  }
+  .ox-card-hover:hover {
+    border-color: #5c5f66;
+    background: #2c2e33;
+  }
+
+  .ox-btn {
+    @apply inline-flex cursor-pointer select-none items-center justify-center gap-2 rounded-ox border
+           px-4 text-[14px] font-medium transition-colors duration-150
+           disabled:pointer-events-none disabled:opacity-50;
+    height: 44px;
+    background: #25262b;
+    border-color: #373a40;
+    color: #c1c2c5;
+  }
+  .ox-btn:hover {
+    color: #ffffff;
+    background: #2c2e33;
+  }
+  .ox-btn:active {
+    transform: scale(0.98);
+  }
+
+  .ox-btn-primary {
+    @apply inline-flex cursor-pointer select-none items-center justify-center gap-2 rounded-ox px-4
+           text-[14px] font-semibold transition-all duration-150 active:scale-[0.98]
+           disabled:pointer-events-none disabled:opacity-50;
+    height: 44px;
+    background: rgb(var(--ox-accent-rgb));
+    border: 1px solid rgb(var(--ox-accent-rgb));
+    color: rgb(var(--ox-accent-fg));
+  }
+  .ox-btn-primary:hover {
+    filter: brightness(0.85);
+  }
+
+  .ox-btn-danger {
+    @apply inline-flex cursor-pointer select-none items-center justify-center gap-2 rounded-ox border
+           px-4 text-[14px] font-medium transition-colors duration-150 active:scale-[0.98]
+           disabled:pointer-events-none disabled:opacity-50;
+    height: 44px;
+    background: #2b1d1f;
+    border-color: #4a2a2d;
+    color: #f87171;
+  }
+  .ox-btn-danger:hover {
+    background: #3a2528;
+    border-color: #6e3a3e;
+    color: #fca5a5;
+  }
+
+  .ox-btn-ghost {
+    @apply inline-flex cursor-pointer select-none items-center justify-center gap-2 rounded-ox-sm
+           px-2.5 py-1.5 text-[14px] font-medium transition-colors duration-150
+           disabled:pointer-events-none disabled:opacity-50;
+    color: #909296;
+  }
+  .ox-btn-ghost:hover {
+    background: #25262b;
+    color: #c1c2c5;
+  }
+
+  .ox-input {
+    @apply w-full rounded-ox px-3.5 py-0 font-sans text-[15px] font-medium outline-none
+           transition-colors duration-150;
+    height: 44px;
+    background: #25262b;
+    border: 1px solid #373a40;
+    color: #c1c2c5;
+  }
+  .ox-input::placeholder {
+    color: #5c5f66;
+    font-weight: 400;
+  }
+  .ox-input:focus {
+    border-color: rgb(var(--ox-accent-rgb) / 0.45);
+  }
+  .ox-input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .ox-card .ox-input {
+    background: #1a1b1e;
+  }
+
+  .ox-label {
+    @apply mb-2 block text-[14px] font-semibold;
+    color: #c1c2c5;
+  }
+  .ox-divider {
+    width: 100%;
+    height: 1px;
+    background: #2c2e33;
+  }
+  .ox-section-header {
+    @apply text-[12px] font-semibold;
+    color: #909296;
+  }
+
+  .dj-glass {
+    background: #1a1b1e;
+    border-color: #2c2e33;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+  }
+}
+
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+input[type='checkbox'].ox-check {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: #25262b;
+  border: 1px solid #373a40;
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+  transition: all 150ms ease;
+}
+input[type='checkbox'].ox-check:hover {
+  border-color: #5c5f66;
+}
+input[type='checkbox'].ox-check:checked {
+  background: rgb(var(--ox-accent-rgb));
+  border-color: rgb(var(--ox-accent-rgb));
+}
+input[type='checkbox'].ox-check:checked::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: rgb(var(--ox-accent-fg));
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='3.5,8 7,11.5 12.5,5'/></svg>")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='3.5,8 7,11.5 12.5,5'/></svg>")
+    center / contain no-repeat;
+}
+
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  background: #373a40;
+  cursor: pointer;
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: rgb(var(--ox-accent-rgb));
+  border: 3px solid #1a1b1e;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  transition: transform 0.12s ease;
+}
+input[type='range']::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+input[type='range']:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@keyframes ox-shimmer {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+@keyframes ox-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+@keyframes dj-eq {
+  0%,
+  100% {
+    transform: scaleY(0.22);
+  }
+  35% {
+    transform: scaleY(0.78);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+  70% {
+    transform: scaleY(0.5);
+  }
+}
+
+.ox-float {
+  animation: ox-float 3s ease-in-out infinite;
+}
+
+.ox-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.ox-sheen::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  animation: ox-shimmer 1.5s ease-in-out infinite;
+}
+
+.dj-eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+}
+.dj-eq > span {
+  display: block;
+  width: 3px;
+  height: 100%;
+  border-radius: 9999px;
+  background: rgb(var(--ox-accent-rgb));
+  transform-origin: bottom;
+  animation: dj-eq var(--dj-eq-duration, 900ms) ease-in-out infinite;
+}
+.dj-eq > span:nth-child(2) {
+  animation-delay: -0.18s;
+}
+.dj-eq > span:nth-child(3) {
+  animation-delay: -0.36s;
+}
+.dj-eq > span:nth-child(4) {
+  animation-delay: -0.54s;
+}
+.dj-eq > span:nth-child(5) {
+  animation-delay: -0.72s;
+}
+.dj-eq > span:nth-child(6) {
+  animation-delay: -0.9s;
+}
+.dj-eq > span:nth-child(7) {
+  animation-delay: -1.08s;
+}
+.dj-eq[data-paused='true'] > span {
+  animation-play-state: paused;
+  transform: scaleY(0.22);
+}
+
+.dj-redact {
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+.dj-drag-none {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+
+.dj-scroll {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
