@@ -444,8 +444,7 @@ interaction still works.
 ### Via the booth manager
 
 `/djbooths` opens the in-game booth manager, which is the interface's own admin surface rather
-than a dialog wizard. `/djcreate`, `/djedit`, `/djdelete` and `/djcreator` are aliases for the
-same panel. Requires `nexdev_djsystem.creator` (or `nexdev_djsystem.admin`).
+than a dialog wizard. Requires `nexdev_djsystem.creator` (or `nexdev_djsystem.admin`).
 
 It lists every location the server knows about, config and database alike, and edits them in
 four tabs:
@@ -1107,13 +1106,8 @@ delete callback fires).
 | Command | Description |
 |---|---|
 | `/djbooths` | Open the booth manager. Adding, editing and deleting all happen in it. |
-| `/djcreate` | Alias of `/djbooths`. |
-| `/djedit` | Alias of `/djbooths`. |
-| `/djdelete` | Alias of `/djbooths`. |
-| `/djcreator` | Alias of `/djbooths`. |
 
-These are client commands. They take no arguments — the manager lists every location and you
-pick one.
+A client command. It takes no arguments — the manager lists every location and you pick one.
 
 ### Admin commands
 
