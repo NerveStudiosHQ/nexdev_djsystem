@@ -389,15 +389,30 @@ AddEventHandler('nexdev_djsystem:cl:locations', function()
     if isOpen then pushBooths() end
 end)
 
-RegisterCommand('djadmin', function()
+local function toggle()
     if Admin.IsOpen() then
         Admin.Close()
     else
         Admin.Open()
     end
-end, false)
+end
 
-TriggerEvent('chat:addSuggestion', '/djadmin', 'Open the dj booth manager (admin only)')
+-- The booth manager is the only builder now. /djcreate, /djedit, /djdelete and /djcreator
+-- used to open an ox_lib dialog wizard; they are kept as aliases so existing muscle memory,
+-- chat suggestions and documentation still land somewhere sensible.
+local COMMANDS = {
+    { name = 'djbooths',  help = 'Open the DJ booth manager' },
+    { name = 'djcreate',  help = 'Open the DJ booth manager to add a booth' },
+    { name = 'djedit',    help = 'Open the DJ booth manager to edit a booth' },
+    { name = 'djdelete',  help = 'Open the DJ booth manager to delete a booth' },
+    { name = 'djcreator', help = 'Open the DJ booth manager' },
+}
+
+for i = 1, #COMMANDS do
+    local entry = COMMANDS[i]
+    RegisterCommand(entry.name, toggle, false)
+    TriggerEvent('chat:addSuggestion', '/' .. entry.name, entry.help)
+end
 
 AddEventHandler('onResourceStop', function(resource)
     if resource ~= GetCurrentResourceName() then return end
