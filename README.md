@@ -1242,7 +1242,7 @@ Every option is documented inline in the config files. This is the map.
 | Key | Default | Purpose |
 |---|---|---|
 | `Config.Debug` | `false` | Verbose console output plus in-world debug draw for sound points and emitters. Leave off in production. |
-| `Config.Locale` | `'en'` | Must match a file in `locales/`. Falls back to English automatically. |
+| `Config.Locale` | `'en'` | Language for every string. Must match a file in `locales/`, or `'auto'` to use ox_lib's own language. Falls back to English automatically. |
 | `Config.Framework` | `'auto'` | `auto`, `esx`, `qb`, `qbx`, `ox` or `standalone`. |
 | `Config.OpenKey` | `'F7'` | `lib.addKeybind` default key, or `false` for none. |
 | `Config.Command` | `'dj'` | Chat command, or `false` for none. |
@@ -1274,9 +1274,26 @@ Every option is documented inline in the config files. This is the map.
 
 ### Locales
 
-`locales/en.json` holds every string the resource can display. `Config.Locale` selects the file
-through `lib.locale`. Every string also has a hard-coded English fallback in the Lua, so an
-incomplete or missing locale file degrades a label and never breaks a feature.
+`locales/en.json` holds every string the resource can display, as flat dotted keys.
+`Config.Locale` selects the file: `'fr'` loads `locales/fr.json`.
+
+`shared/sh_locale.lua` resolves the value and loads it on both the client and the server.
+This is deliberately **not** the `ox_lib 'locale'` manifest declaration, because that picks a
+language from ox_lib's own source — the `ox:locale` convar on the server, each player's ox_lib
+setting on the client — and would ignore `Config.Locale` entirely. Set `Config.Locale = 'auto'`
+to hand the decision back to ox_lib.
+
+English is always loaded as the base and the selected language is merged over the top, so a
+partial translation only falls back for the keys it does not define. To add one, copy
+`locales/en.json`, rename it, and translate as much of it as you want.
+
+A missing, unreadable or malformed file logs **one** warning at startup and falls back to
+English. Every string also has a hard-coded English fallback in the Lua, so even a completely
+absent `locales/` directory degrades labels and never breaks a feature.
+
+> Translate with the global `locale(key, ...)`. `lib.locale(key)` is the *loader* — it treats
+> its argument as a language name — so passing a translation key to it makes ox_lib try to read
+> `locales/<key>.json`, warn, and wipe the dictionary.
 
 ---
 
@@ -1295,6 +1312,7 @@ nexdev_djsystem/
   locales/
     en.json
   shared/
+    sh_locale.lua              resolves Config.Locale and loads the locale file
     sh_utils.lua               Utils
     sh_validation.lua          Validation — pure validators shared by client and server
     sh_framework.lua           framework detection
