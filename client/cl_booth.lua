@@ -152,9 +152,11 @@ end
 function Booth.OpenSettings(locationId)
     if type(locationId) ~= 'string' then return false end
 
-    if type(Creator) == 'table' and type(Creator.Edit) == 'function' then
-        local ok = pcall(Creator.Edit, locationId)
-        if ok then return true end
+    -- Opens the booth manager on its list rather than jumping straight to this booth;
+    -- Admin.Open takes no target.
+    if type(Admin) == 'table' and type(Admin.Open) == 'function' then
+        local ok, opened = pcall(Admin.Open)
+        if ok and opened then return true end
     end
 
     if type(DJ) == 'table' and type(DJ.OpenSettings) == 'function' then

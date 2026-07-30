@@ -34,7 +34,6 @@ client_scripts {
     'client/cl_booth.lua',
     'client/cl_effects.lua',
     'client/cl_soundpoints.lua',
-    'client/cl_creator.lua',
     'client/cl_admin.lua',
 }
 

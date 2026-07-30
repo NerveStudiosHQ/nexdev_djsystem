@@ -736,7 +736,7 @@ function DJ.Open(locationId, silent)
 
     if sessionOpeningAt > 0 and (GetGameTimer() - sessionOpeningAt) < 15000 then return false end
 
-    if moduleCall('Creator', 'IsActive') == true then return false end
+    if moduleCall('Admin', 'IsOpen') == true then return false end
 
     local location = DJ.locationById[locationId]
     if not location then
@@ -1412,7 +1412,7 @@ local function radialWatchdog()
         if DJ.ready and radialRegistered then
             local visible = false
 
-            if moduleCall('Creator', 'IsActive') ~= true then
+            if moduleCall('Admin', 'IsOpen') ~= true then
                 local locationId = DJ.Nearest()
                 visible = locationId ~= nil and DJ.CanLikelyUse(locationId)
             end
@@ -1471,7 +1471,7 @@ AddEventHandler('onResourceStop', function(resource)
     moduleCall('Effects', 'Clear')
     moduleCall('SoundPoints', 'Clear')
     moduleCall('Booth', 'Clear')
-    moduleCall('Creator', 'Close')
+    moduleCall('Admin', 'Close')
 
     if radialAdded and lib and type(lib.removeRadialItem) == 'function' then
         pcall(lib.removeRadialItem, RADIAL_ITEM_ID)
