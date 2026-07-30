@@ -1,0 +1,32 @@
+* text=auto eol=lf
+
+*.lua   text eol=lf
+*.js    text eol=lf
+*.jsx   text eol=lf
+*.json  text eol=lf
+*.css   text eol=lf
+*.html  text eol=lf
+*.md    text eol=lf
+*.sql   text eol=lf
+*.txt   text eol=lf
+
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.webp  binary
+*.ico   binary
+*.woff  binary
+*.woff2 binary
+*.ttf   binary
+*.otf   binary
+*.ogg   binary
+*.mp3   binary
+*.wav   binary
+*.ydr   binary
+*.ytd   binary
+*.ymap  binary
+*.ytyp  binary
+
+web/bun.lock  -diff linguist-generated
+web/dist/**   -diff linguist-generated
