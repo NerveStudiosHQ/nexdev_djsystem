@@ -156,8 +156,8 @@ local function tr(key, fallback, ...)
         local ok, text = pcall(DJ.Locale, key, fallback, ...)
         if ok and type(text) == 'string' and #text > 0 then return text end
     end
-    if lib and type(lib.locale) == 'function' then
-        local ok, text = pcall(lib.locale, key, ...)
+    if type(locale) == 'function' then
+        local ok, text = pcall(locale, key, ...)
         if ok and type(text) == 'string' and #text > 0 and text ~= key then return text end
     end
     if select('#', ...) > 0 then

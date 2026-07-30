@@ -45,11 +45,16 @@ local function toVec3(value)
     return nil
 end
 
+-- ox_lib's translator is a global also called `locale`, which this helper shadows by name,
+-- so it has to be reached through _G or the call would recurse into this function.
 local function locale(key, ...)
-    if lib and type(lib.locale) == 'function' then
-        local ok, text = pcall(lib.locale, key, ...)
+    local translate = _G.locale
+
+    if type(translate) == 'function' then
+        local ok, text = pcall(translate, key, ...)
         if ok and type(text) == 'string' and #text > 0 and text ~= key then return text end
     end
+
     return key
 end
 

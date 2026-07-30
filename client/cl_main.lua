@@ -59,8 +59,8 @@ local radialRegistered = false
 local flushControls
 
 function DJ.Locale(key, fallback, ...)
-    if lib and type(lib.locale) == 'function' then
-        local ok, text = pcall(lib.locale, key, ...)
+    if type(locale) == 'function' then
+        local ok, text = pcall(locale, key, ...)
         if ok and type(text) == 'string' and #text > 0 and text ~= key then return text end
     end
     if select('#', ...) > 0 then
@@ -1423,9 +1423,9 @@ local function radialWatchdog()
 end
 
 CreateThread(function()
-    if lib and type(lib.locale) == 'function' then
-        pcall(lib.locale)
-    end
+    -- The locale module is declared in fxmanifest (`ox_lib 'locale'`), which loads and
+    -- populates the dictionary before this runs. Calling lib.locale() again here would
+    -- only wipe and re-read it.
 
     loadSettings()
     moduleCall('Audio', 'SetStreamerMode', DJ.settings.streamerMode)

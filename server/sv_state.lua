@@ -66,8 +66,8 @@ local function isAdmin(src)
 end
 
 local function tr(key, fallback, ...)
-    if lib and type(lib.locale) == 'function' then
-        local ok, text = pcall(lib.locale, key, ...)
+    if type(locale) == 'function' then
+        local ok, text = pcall(locale, key, ...)
         if ok and type(text) == 'string' and #text > 0 and text ~= key then return text end
     end
     if select('#', ...) > 0 then
