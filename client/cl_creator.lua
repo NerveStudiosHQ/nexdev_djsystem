@@ -114,6 +114,21 @@ local markerUsable = true
 local pendingFinish = nil
 local inputBlockedUntil = 0
 
+-- lib.cancelProgress() raises 'No progress bar is active' when nothing is running, and it
+-- resolves to a cross-resource export ref, so the error prints instead of reaching our pcall.
+-- A progress bar that ran its full duration while we were awaiting the server has already
+-- finished, so every cancel site has to ask before it cancels.
+local function cancelProgress()
+    if type(lib) ~= 'table' or type(lib.cancelProgress) ~= 'function' then return end
+
+    if type(lib.progressActive) == 'function' then
+        local ok, isActive = pcall(lib.progressActive)
+        if not ok or not isActive then return end
+    end
+
+    pcall(lib.cancelProgress)
+end
+
 local function finite(value)
     return type(value) == 'number' and value == value and value ~= mhuge and value ~= -mhuge
 end
@@ -1489,9 +1504,7 @@ local function saveDraft(token)
 
     local response = request('nexdev_djsystem:sv:locationSave', { location = payload }, false)
 
-    if type(lib.cancelProgress) == 'function' then
-        pcall(lib.cancelProgress)
-    end
+    cancelProgress()
 
     if type(response) ~= 'table' or type(response.id) ~= 'string' then
         return false
@@ -1697,7 +1710,7 @@ function Creator.Close()
         if type(lib.hideContext) == 'function' then pcall(lib.hideContext, false) end
         if type(lib.closeInputDialog) == 'function' then pcall(lib.closeInputDialog) end
         if type(lib.closeAlertDialog) == 'function' then pcall(lib.closeAlertDialog) end
-        if type(lib.cancelProgress) == 'function' then pcall(lib.cancelProgress) end
+        cancelProgress()
     end
 
     hideHint()
@@ -1898,9 +1911,7 @@ function Creator.Delete(locationId)
 
         local response = request('nexdev_djsystem:sv:locationDelete', { locationId = locationId }, false)
 
-        if type(lib.cancelProgress) == 'function' then
-            pcall(lib.cancelProgress)
-        end
+        cancelProgress()
 
         if response ~= true then return end
 
