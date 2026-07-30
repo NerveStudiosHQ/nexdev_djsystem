@@ -41,6 +41,7 @@ server_scripts {
     'server/sv_state.lua',
     'server/sv_main.lua',
     'server/sv_playlists.lua',
+    'server/version_check.lua',
 }
 
 files {
