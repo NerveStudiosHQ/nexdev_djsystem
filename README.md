@@ -579,50 +579,30 @@ Practical notes:
 
 ## Typography
 
-There is nothing to install. `web/src/index.css` declares the `@font-face` rules and the files
-come from a CDN at runtime.
+There is nothing to install. The typeface is Google Sans, pulled from Google Fonts at runtime by
+one line at the top of `web/src/index.css`:
 
-**What actually loads.** Google Sans is proprietary and is not published on any CDN. What is
-published is **Product Sans** — the Google brand typeface that Google Sans was drawn from. Same
-skeleton, same geometric feel, effectively indistinguishable at UI text sizes. The `Google Sans`
-family is pointed at those files, so the font stack resolves for real instead of silently falling
-back:
-
-```
-weight 300  ProductSans-Light.woff
-weight 400  ProductSans-Regular.woff
-weight 500  ProductSans-Medium.woff
-weight 600  ProductSans-Bold.woff     (Product Sans has no SemiBold)
-weight 700  ProductSans-Bold.woff
-italic 400  ProductSans-Italic.woff
+```css
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
 ```
 
-served from `https://fonts.cdnfonts.com/s/14955/`.
+That serves weights 400, 500, 600 and 700 plus a 400 italic, all under the single `Google Sans`
+family, so `font-weight` selects the real cut rather than a synthesised one. `display=swap` means
+text renders immediately in the fallback and upgrades when the file arrives.
 
-Each `@font-face` tries `local('Google Sans')` first, so a machine that already has the genuine
-font installed uses it with no download at all. `font-display: swap` means text renders
-immediately in the fallback and upgrades when the file arrives.
-
-**Why the rules are written out rather than `@import`ing the CDN's own stylesheet.** That sheet
-splits the weights across five separate family names — `Product Sans`, `Product Sans Light`,
-`Product Sans Medium`, and so on. Under those names `font-weight: 500` never loads Medium; the
-browser just synthesises a fake bold from Regular. Declaring the faces locally puts every weight
-under one family, which is the only arrangement in which weight selection works.
-
-**If the CDN is unreachable** — an offline server, a firewalled client — the browser falls through
-to:
+**If Google Fonts is unreachable** — an offline server, a firewalled client — the browser falls
+through to:
 
 ```
-'Google Sans', 'Google Sans Text', 'Product Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif
+'Google Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif
 ```
 
-which resolves to Segoe UI on a Windows client. The layout is identical; only the letterforms
-change. Nothing breaks.
+which resolves to Segoe UI on a Windows client, or the genuine Google Sans on a machine that has
+it installed. The layout is identical; only the letterforms change. Nothing breaks.
 
-**To self-host instead**, put the `.woff2` files in `web/public/fonts/` (Vite copies `web/public/`
-into `web/dist/` on every build) and change the `url(...)` in the `@font-face` blocks to
-`./fonts/<name>.woff2`. That path is relative to `web/dist/assets/style.css`, so use `../fonts/`
-if you keep the default `assetsDir`.
+**To self-host instead**, put the font files in `web/public/fonts/` (Vite copies `web/public/`
+into `web/dist/` on every build) and replace the `@import` with `@font-face` rules pointing at
+`../fonts/<name>.woff2`, relative to `web/dist/assets/style.css`.
 
 ---
 
