@@ -136,14 +136,25 @@ export function Deck({ state, permissions, settings }) {
       className="relative flex h-full flex-col gap-3.5 overflow-hidden px-4 py-4"
       style={{
         backgroundImage:
-          'linear-gradient(180deg, #202126 0%, #1a1b1e 22%, #17181b 100%),' +
+          'radial-gradient(120% 62% at 50% 0%, rgb(var(--ox-accent-rgb) / 0.10) 0%, rgba(0,0,0,0) 62%),' +
+          'radial-gradient(90% 55% at 50% 108%, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 70%),' +
+          'linear-gradient(180deg, #232429 0%, #1a1b1e 26%, #151619 100%),' +
           'repeating-linear-gradient(90deg, rgba(255,255,255,0.014) 0px, rgba(255,255,255,0) 2px, rgba(255,255,255,0) 4px)'
       }}
     >
       <span
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-px"
-        style={{ background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.16), transparent)' }}
+        style={{ background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent)' }}
+      />
+
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage:
+            'radial-gradient(140% 90% at 50% 42%, rgba(0,0,0,0) 52%, rgba(0,0,0,0.35) 100%)'
+        }}
       />
 
       <div className="flex justify-center pt-1">
@@ -314,7 +325,7 @@ export function Deck({ state, permissions, settings }) {
                   disabled={!canControl}
                   onClick={() => actions.control('falloff', mode)}
                   className={cx(
-                    'h-[18px] w-[74px] rounded-[4px] border text-[10px] font-semibold capitalize transition-colors',
+                    'h-[26px] w-[92px] rounded-ox-sm border text-[11px] font-semibold capitalize transition-colors',
                     falloff === mode
                       ? 'border-accent bg-accent text-accent-fg'
                       : 'border-[#373a40] bg-[#25262b] text-[#909296] hover:text-[#c1c2c5]',

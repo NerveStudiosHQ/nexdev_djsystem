@@ -155,7 +155,7 @@ function RowArt({ track, redact }) {
         : null;
 
   return (
-    <span className="relative block h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-white/10 bg-bg-700">
+    <span className="relative block h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-white/10 bg-bg-700">
       {source ? (
         <img
           src={source}
@@ -172,7 +172,7 @@ function RowArt({ track, redact }) {
               'linear-gradient(135deg, rgb(var(--accent-rgb) / 0.4) 0%, rgba(13,15,20,0.9) 80%)'
           }}
         >
-          <Icon name="music" size={13} />
+          <Icon name="music" size={16} />
         </span>
       )}
     </span>
@@ -357,7 +357,7 @@ export function QueuePanel({ state, permissions, settings }) {
 
       <div className="mt-2.5 flex shrink-0 items-center justify-between gap-2 px-3.5">
         <div className="flex min-w-0 items-center gap-2">
-          <span className="text-xs font-semibold text-text-hi">Up next</span>
+          <span className="text-[13px] font-semibold text-text-hi">Up next</span>
           <span className="rounded-full border border-white/10 bg-white/[0.05] px-1.5 text-2xs font-medium tabular-nums text-text-mid">
             {queue.length}
           </span>
@@ -394,7 +394,7 @@ export function QueuePanel({ state, permissions, settings }) {
               <li
                 key={`${entry.uid}-${index}`}
                 className={cx(
-                  'group relative flex items-center gap-2.5 rounded-xl border border-transparent px-1.5 py-1.5',
+                  'group relative flex items-center gap-3 rounded-xl border border-transparent px-2 py-2',
                   'transition-colors duration-150 ease-swift hover:border-white/[0.08] hover:bg-white/[0.045]'
                 )}
               >
