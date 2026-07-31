@@ -2,7 +2,7 @@ import { Icon } from './ui/Icon.jsx';
 import { Tooltip } from './ui/Tooltip.jsx';
 import { cx } from './ui/cx.js';
 
-const SLOT = 60;
+const SLOT = 66;
 
 export function NavRail({ tabs, value, onChange }) {
   const list = Array.isArray(tabs) ? tabs : [];
@@ -73,7 +73,7 @@ export function NavRail({ tabs, value, onChange }) {
             }}
             style={{ height: SLOT }}
             className={cx(
-              'group flex w-[70px] flex-col items-center justify-center gap-1 rounded-xl',
+              'group flex w-[70px] flex-col items-center justify-center gap-1.5 rounded-xl',
               'transition-colors duration-150 ease-swift',
               off
                 ? 'cursor-not-allowed text-text-lo opacity-45'
@@ -82,23 +82,24 @@ export function NavRail({ tabs, value, onChange }) {
                   : 'text-text-mid hover:bg-white/[0.04] hover:text-text-hi'
             )}
           >
-            <span className="relative">
-              <Icon name={tab.icon} size={18} />
+            <span className="relative flex items-center justify-center">
+              <Icon name={tab.icon} size={21} />
               {badge > 0 ? (
                 <span
                   className={cx(
-                    'absolute -right-2.5 -top-1.5 flex h-3.5 min-w-[14px] items-center justify-center',
-                    'rounded-full border px-1 text-[9px] font-semibold leading-none tabular-nums',
-                    selected
-                      ? 'border-accent/40 bg-accent/25 text-text-hi'
-                      : 'border-white/10 bg-white/10 text-text-mid'
+                    'absolute -right-3.5 -top-2.5 flex h-[17px] min-w-[17px] items-center justify-center',
+                    'rounded-full px-1 text-[10px] font-semibold leading-none tabular-nums',
+                    'ring-2 ring-[#141517]',
+                    selected ? 'bg-accent text-accent-fg' : 'bg-white/[0.16] text-text-hi'
                   )}
                 >
                   {badge > 99 ? '99+' : badge}
                 </span>
               ) : null}
             </span>
-            <span className="max-w-full truncate px-1 text-2xs font-medium">{tab.label}</span>
+            <span className="max-w-full truncate px-1 text-[11px] font-medium leading-none">
+              {tab.label}
+            </span>
           </button>
         );
 
