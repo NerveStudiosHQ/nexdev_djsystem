@@ -61,15 +61,13 @@ export default {
       fontFamily: {
         sans: [
           'Google Sans',
-          'Google Sans Text',
-          'Product Sans',
           'system-ui',
           '-apple-system',
           'Segoe UI',
           'Roboto',
           'sans-serif'
         ],
-        mono: ['Google Sans', 'Google Sans Text', 'system-ui', 'sans-serif']
+        mono: ['Google Sans', 'system-ui', 'sans-serif']
       },
       borderRadius: {
         ox: '8px',

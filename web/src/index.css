@@ -1,68 +1,4 @@
-@font-face {
-  font-family: 'Google Sans';
-  font-style: normal;
-  font-weight: 300;
-  font-display: swap;
-  src:
-    local('Google Sans Light'),
-    local('Product Sans Light'),
-    url('https://fonts.cdnfonts.com/s/14955/ProductSans-Light.woff') format('woff');
-}
-
-@font-face {
-  font-family: 'Google Sans';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src:
-    local('Google Sans'),
-    local('Product Sans'),
-    url('https://fonts.cdnfonts.com/s/14955/ProductSans-Regular.woff') format('woff');
-}
-
-@font-face {
-  font-family: 'Google Sans';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src:
-    local('Google Sans Medium'),
-    local('Product Sans Medium'),
-    url('https://fonts.cdnfonts.com/s/14955/ProductSans-Medium.woff') format('woff');
-}
-
-@font-face {
-  font-family: 'Google Sans';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src:
-    local('Google Sans SemiBold'),
-    local('Product Sans Bold'),
-    url('https://fonts.cdnfonts.com/s/14955/ProductSans-Bold.woff') format('woff');
-}
-
-@font-face {
-  font-family: 'Google Sans';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src:
-    local('Google Sans Bold'),
-    local('Product Sans Bold'),
-    url('https://fonts.cdnfonts.com/s/14955/ProductSans-Bold.woff') format('woff');
-}
-
-@font-face {
-  font-family: 'Google Sans Text';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src:
-    local('Google Sans Text'),
-    local('Product Sans'),
-    url('https://fonts.cdnfonts.com/s/14955/ProductSans-Regular.woff') format('woff');
-}
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -85,8 +21,7 @@ body,
   margin: 0;
   padding: 0;
   height: 100%;
-  font-family: 'Google Sans', 'Google Sans Text', 'Product Sans', system-ui, -apple-system,
-    'Segoe UI', Roboto, sans-serif;
+  font-family: 'Google Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   font-size: 15px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
