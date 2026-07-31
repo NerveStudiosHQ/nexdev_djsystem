@@ -280,7 +280,7 @@ export function SoundboardPanel({ state, permissions, active }) {
               <p className="mb-1.5 px-0.5 text-2xs font-medium text-text-lo">{group.name}</p>
             ) : null}
 
-            <div className="grid grid-cols-4 gap-1.5">
+            <div className="grid grid-cols-5 gap-2">
               {group.pads.map((pad) => {
                 shortcut += 1;
                 const key = shortcut <= 9 ? String(shortcut) : '';
