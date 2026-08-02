@@ -1,40 +1,72 @@
 import { forwardRef } from 'react';
-import { cx } from './cx.js';
+import MuiButton from '@mui/material/Button';
+import MuiIconButton from '@mui/material/IconButton';
+import CircularProgress from '@mui/material/CircularProgress';
 import { Icon } from './Icon.jsx';
 import { Tooltip } from './Tooltip.jsx';
+import { cx } from './cx.js';
+
+// Original variant names mapped onto MUI variants plus the sx that carries the
+// house colours. Keeping the names means no consumer had to change.
+const ACCENT = 'rgb(var(--ox-accent-rgb, 124 92 255))';
+const accentA = (a) => `rgb(var(--ox-accent-rgb, 124 92 255) / ${a})`;
 
 const VARIANTS = {
-  primary:
-    'bg-accent text-accent-fg border border-accent hover:brightness-[0.85] active:brightness-95',
-  soft:
-    'bg-[#25262b] text-text-mid border border-[#373a40] hover:bg-[#2c2e33] hover:text-text-hi active:bg-[#2c2e33]',
-  ghost:
-    'bg-transparent text-text-lo border border-transparent hover:bg-[#25262b] hover:text-text-mid active:bg-[#2c2e33]',
-  outline:
-    'bg-transparent text-text-mid border border-[#373a40] hover:border-[#5c5f66] hover:bg-[#25262b] hover:text-text-hi',
-  accentSoft:
-    'bg-accent/[0.15] text-accent border border-accent/40 hover:bg-accent/25 active:bg-accent/20',
-  danger:
-    'bg-[#2b1d1f] text-danger border border-[#4a2a2d] hover:bg-[#3a2528] hover:border-[#6e3a3e]',
-  dangerSolid:
-    'bg-danger text-[#141517] border border-danger hover:brightness-110 active:brightness-95'
+  primary: {
+    variant: 'contained',
+    sx: {
+      bgcolor: accentA(0.14),
+      border: `1px solid ${accentA(0.45)}`,
+      color: ACCENT,
+      boxShadow: 'none',
+      '&:hover': { bgcolor: accentA(0.22), borderColor: accentA(0.6), boxShadow: 'none' },
+    },
+  },
+  soft: {
+    variant: 'outlined',
+    sx: { bgcolor: '#25262b', borderColor: '#373a40', color: '#d3d6db', '&:hover': { bgcolor: '#2c2e33', color: '#f2f4f7' } },
+  },
+  ghost: {
+    variant: 'text',
+    sx: {
+      bgcolor: '#1f2024',
+      border: '1px solid #373a40',
+      color: '#dde0e5',
+      '&:hover': { bgcolor: '#2c2e33', borderColor: '#5c5f66', color: '#f5f7fa' },
+    },
+  },
+  outline: {
+    variant: 'outlined',
+    sx: { bgcolor: 'transparent', borderColor: '#373a40', color: '#d3d6db', '&:hover': { borderColor: '#5c5f66', bgcolor: '#25262b', color: '#f2f4f7' } },
+  },
+  accentSoft: {
+    variant: 'outlined',
+    sx: { bgcolor: accentA(0.15), borderColor: accentA(0.4), color: ACCENT, '&:hover': { bgcolor: accentA(0.25), borderColor: accentA(0.5) } },
+  },
+  danger: {
+    variant: 'outlined',
+    sx: { bgcolor: '#2b1d1f', borderColor: '#4a2a2d', color: '#f87171', '&:hover': { bgcolor: '#3a2528', borderColor: '#6e3a3e' } },
+  },
+  dangerSolid: {
+    variant: 'contained',
+    sx: {
+      bgcolor: 'rgb(248 113 113 / 0.14)',
+      border: '1px solid rgb(248 113 113 / 0.45)',
+      color: '#f87171',
+      boxShadow: 'none',
+      '&:hover': { bgcolor: 'rgb(248 113 113 / 0.22)', borderColor: 'rgb(248 113 113 / 0.6)' },
+    },
+  },
 };
 
 const SIZES = {
-  xs: 'h-6 gap-1 rounded-md px-1.5 text-2xs',
-  sm: 'h-7 gap-1.5 rounded-lg px-2.5 text-xs',
-  md: 'h-9 gap-2 rounded-lg px-3 text-sm',
-  lg: 'h-11 gap-2 rounded-xl px-4 text-base'
+  xs: { height: 32, px: 1, font: '0.8rem', radius: 5 },
+  sm: { height: 36, px: 1.5, font: '0.85rem', radius: 5 },
+  md: { height: 42, px: 2, font: '0.92rem', radius: 5 },
+  lg: { height: 48, px: 2.5, font: '1rem', radius: 10 },
 };
 
-const ICON_SIZES = {
-  xs: 'h-6 w-6 rounded-md',
-  sm: 'h-7 w-7 rounded-lg',
-  md: 'h-9 w-9 rounded-lg',
-  lg: 'h-11 w-11 rounded-xl'
-};
-
-const GLYPH = { xs: 11, sm: 13, md: 15, lg: 17 };
+const GLYPH = { xs: 15, sm: 17, md: 19, lg: 21 };
 
 export const Button = forwardRef(function Button(
   {
@@ -61,6 +93,8 @@ export const Button = forwardRef(function Button(
   const blocked = disabled || loading;
   const glyph = iconSize || GLYPH[size] || 15;
   const bare = iconOnly || (!children && !label);
+  const dims = SIZES[size] || SIZES.md;
+  const spec = VARIANTS[variant] || VARIANTS.soft;
 
   const handleClick = (event) => {
     if (blocked) {
@@ -71,38 +105,64 @@ export const Button = forwardRef(function Button(
     if (typeof onClick === 'function') onClick(event);
   };
 
-  const node = (
-    <button
-      ref={ref}
-      type="button"
-      aria-disabled={blocked ? 'true' : undefined}
-      aria-pressed={active ? 'true' : undefined}
-      aria-label={bare ? label || tooltip || reason : undefined}
-      onClick={handleClick}
-      className={cx(
-        'relative inline-flex select-none items-center justify-center font-medium',
-        'transition-[background-color,color,border-color,filter,transform,box-shadow] duration-150 ease-swift',
-        'focus-visible:z-base active:translate-y-px',
-        bare ? ICON_SIZES[size] || ICON_SIZES.md : SIZES[size] || SIZES.md,
-        VARIANTS[variant] || VARIANTS.soft,
-        active && variant !== 'primary' && 'border-accent/40 bg-accent/[0.15] text-accent',
-        blocked && 'cursor-not-allowed opacity-40 hover:brightness-100 active:translate-y-0',
-        className
-      )}
-      {...rest}
+  // `active` reads as a pressed state on every non-primary variant.
+  const activeSx =
+    active && variant !== 'primary'
+      ? { bgcolor: accentA(0.15), borderColor: accentA(0.4), color: ACCENT }
+      : null;
+
+  const common = {
+    ref,
+    type: 'button',
+    disabled: blocked,
+    'aria-pressed': active ? 'true' : undefined,
+    onClick: handleClick,
+    className: cx(className),
+    ...rest,
+  };
+
+  const glyphNode = loading ? (
+    <CircularProgress size={glyph} thickness={5} sx={{ color: 'inherit' }} />
+  ) : icon ? (
+    <Icon name={icon} size={glyph} />
+  ) : null;
+
+  const node = bare ? (
+    <MuiIconButton
+      {...common}
+      aria-label={label || tooltip || reason || undefined}
+      sx={{
+        width: dims.height,
+        height: dims.height,
+        borderRadius: `${dims.radius}px`,
+        ...spec.sx,
+        ...activeSx,
+        '&.Mui-disabled': { opacity: 0.55, color: 'inherit' },
+      }}
     >
-      {loading ? (
-        <Icon name="spinner" size={glyph} className="animate-spin" />
-      ) : icon ? (
-        <Icon name={icon} size={glyph} />
-      ) : null}
-
-      {!bare && (children || label) ? (
-        <span className="truncate">{children || label}</span>
-      ) : null}
-
-      {!loading && iconRight ? <Icon name={iconRight} size={glyph} /> : null}
-    </button>
+      {glyphNode}
+    </MuiIconButton>
+  ) : (
+    <MuiButton
+      {...common}
+      variant={spec.variant}
+      startIcon={glyphNode}
+      endIcon={!loading && iconRight ? <Icon name={iconRight} size={glyph} /> : null}
+      sx={{
+        minHeight: dims.height,
+        height: dims.height,
+        px: dims.px,
+        fontSize: dims.font,
+        borderRadius: `${dims.radius}px`,
+        '& .MuiButton-startIcon': { mr: 0.75, ml: 0 },
+        '& .MuiButton-endIcon': { ml: 0.75, mr: 0 },
+        ...spec.sx,
+        ...activeSx,
+        '&.Mui-disabled': { opacity: 0.55, color: 'inherit' },
+      }}
+    >
+      <span className="truncate">{children || label}</span>
+    </MuiButton>
   );
 
   const hint = blocked && reason ? reason : tooltip;

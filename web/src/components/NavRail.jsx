@@ -32,7 +32,7 @@ export function NavRail({ tabs, value, onChange }) {
       role="tablist"
       aria-orientation="vertical"
       aria-label="Console sections"
-      className="relative flex w-[86px] shrink-0 flex-col items-center gap-0.5 border-r border-white/[0.07] bg-black/20 py-3"
+      className="relative flex w-[98px] shrink-0 flex-col items-center gap-0.5 border-r border-white/[0.07] bg-black/20 py-3"
       onKeyDown={(event) => {
         if (event.key === 'ArrowDown') {
           event.preventDefault();
@@ -73,7 +73,7 @@ export function NavRail({ tabs, value, onChange }) {
             }}
             style={{ height: SLOT }}
             className={cx(
-              'group flex w-[70px] flex-col items-center justify-center gap-1.5 rounded-xl',
+              'group flex w-[84px] flex-col items-center justify-center gap-1.5 rounded-xl',
               'transition-colors duration-150 ease-swift',
               off
                 ? 'cursor-not-allowed text-text-lo opacity-45'
@@ -97,7 +97,7 @@ export function NavRail({ tabs, value, onChange }) {
                 </span>
               ) : null}
             </span>
-            <span className="max-w-full truncate px-1 text-[11px] font-medium leading-none">
+            <span className="max-w-full truncate px-0.5 text-[10.5px] font-medium leading-none">
               {tab.label}
             </span>
           </button>

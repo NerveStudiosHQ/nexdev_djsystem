@@ -22,7 +22,7 @@ export default function OverviewPage({ onGoTo }) {
   const limits = (config && config.limits) || {};
 
   return (
-    <div className="dj-scroll flex-1 px-7 py-6">
+    <div className="dj-scroll flex-1 px-5 py-4">
       <motion.div
         variants={staggerContainer(0.06)}
         initial="hidden"
@@ -35,11 +35,11 @@ export default function OverviewPage({ onGoTo }) {
         <StatCard icon={FiShield} title="Restricted" value={totals.restricted} hint="Job, gang or ace gated" />
       </motion.div>
 
-      <div className="mt-7">
+      <div className="mt-5">
         <SectionHeader>Get started</SectionHeader>
         <Card>
           <Row
-            label="Create a dj booth"
+            label="Create a DJ booth"
             hint="Place it in the world, add sound points, then decide who may use it."
           >
             <Button variant="primary" icon={FiPlus} onClick={() => onGoTo && onGoTo('booths')}>
@@ -54,7 +54,7 @@ export default function OverviewPage({ onGoTo }) {
         </Card>
       </div>
 
-      <div className="mt-6">
+      <div className="mt-5">
         <SectionHeader>Limits</SectionHeader>
         <Card>
           <Row label="Booths" hint="Server-side cap on how many locations can exist.">

@@ -10,7 +10,8 @@ import {
   FiTrash2,
   FiCrosshair,
   FiBox,
-  FiFlag
+  FiFlag,
+  FiChevronLeft
 } from 'react-icons/fi';
 import {
   Modal,
@@ -36,6 +37,13 @@ const TABS = [
   { value: 'audio', label: 'Audio', icon: FiVolume2 },
   { value: 'access', label: 'Access', icon: FiShield },
   { value: 'effects', label: 'Effects', icon: FiZap }
+];
+
+const SECTIONS = [
+  { value: 'identity', label: 'Identity', icon: FiMusic, hint: 'Name, position and the physical booth' },
+  { value: 'audio', label: 'Audio', icon: FiVolume2, hint: 'Volume, range, falloff and sound points' },
+  { value: 'access', label: 'Access', icon: FiShield, hint: 'Who is allowed to DJ at this booth' },
+  { value: 'effects', label: 'Effects', icon: FiZap, hint: 'Lights, lasers, smoke and the soundboard' }
 ];
 
 const ID_PATTERN = /^[a-z0-9_-]{3,48}$/;
@@ -155,8 +163,11 @@ function GradeMap({ label, hint, value, onChange, placeholder }) {
 }
 
 export default function BoothModal({ open, booth, onClose }) {
+  // Rendered inline in the booth manager's right pane (elevator-admin format):
+  // no dialog, no tab strip — every group is stacked as a section.
   const { config, busy, pick } = useAdmin();
-  const [tab, setTab] = useState('identity');
+  const [section, setSection] = useState('identity');
+  const activeSection = SECTIONS.find((s) => s.value === section) || SECTIONS[0];
   const [draft, setDraft] = useState(blankBooth);
   const [error, setError] = useState('');
 
@@ -171,7 +182,7 @@ export default function BoothModal({ open, booth, onClose }) {
   useEffect(() => {
     if (!open) return;
     setDraft(cloneBooth(booth));
-    setTab('identity');
+    setSection('identity');
     setError('');
   }, [open, booth]);
 
@@ -252,7 +263,7 @@ export default function BoothModal({ open, booth, onClose }) {
       'mixed'
     ];
     const labels = {
-      open: 'Open — anybody may dj here',
+      open: 'Open — anybody may DJ here',
       any: 'Any — any rule below that is filled in',
       job: 'Job — only the listed jobs',
       gang: 'Gang — only the listed gangs',
@@ -271,20 +282,20 @@ export default function BoothModal({ open, booth, onClose }) {
 
   const validate = () => {
     if (!ID_PATTERN.test(draft.id)) {
-      setTab('identity');
+      setSection('identity');
       return 'The id must be 3 to 48 characters, lowercase letters, numbers, hyphen or underscore.';
     }
     if (!draft.label || draft.label.trim().length < 2) {
-      setTab('identity');
+      setSection('identity');
       return 'Give the booth a name players will recognise.';
     }
     if (!draft.coords) {
-      setTab('identity');
+      setSection('identity');
       return 'Set the booth position — use "Place in world" to stand where it should go.';
     }
     if (draft.permissions.mode === 'ace' && !String(draft.permissions.ace || '').trim()) {
       setTab('access');
-      return 'Ace mode needs an ace name, or nobody will be able to dj here.';
+      return 'Ace mode needs an ace name, or nobody will be able to DJ here.';
     }
     return '';
   };
@@ -306,29 +317,61 @@ export default function BoothModal({ open, booth, onClose }) {
     else setError('The server refused the save. Check the console for the reason.');
   };
 
-  return (
-    <Modal open={open} onClose={busy ? undefined : onClose} width={720}>
-      <ModalHeader
-        icon={FiMusic}
-        title={isNew ? 'New dj booth' : draft.label || draft.id}
-        subtitle={isNew ? 'Create a location players can dj at' : `Editing ${draft.id}`}
-      />
+  if (!open) return null;
 
-      <div className="border-b border-[#2c2e33] bg-[#141517] px-5 py-3">
-        <Segmented value={tab} options={TABS} onChange={setTab} />
+  return (
+    <div className="flex h-full min-h-0 flex-1 flex-col">
+      {/* Back arrow + title over caption — the elevator admin form header. */}
+      <div className="flex shrink-0 items-center gap-3 border-b border-line px-5 py-3.5">
+        <IconButton icon={FiChevronLeft} label="Back" onClick={busy ? undefined : onClose} />
+        <div className="min-w-0">
+          <div className="truncate text-lg leading-tight text-text-hi">
+            {isNew ? 'New DJ booth' : draft.label || draft.id}
+          </div>
+          <div className="truncate text-sm text-text-lo">
+            {isNew ? 'Create a location players can DJ at' : `Editing ${draft.id}`}
+          </div>
+        </div>
       </div>
 
-      <div className="dj-scroll min-h-0 flex-1 px-5 py-5" style={{ maxHeight: 'calc(70vh / var(--ui-scale))' }}>
-        <AnimatePresence mode="wait">
+      <div className="flex min-h-0 flex-1">
+        {/* One feature per pane: the rail picks the section, the pane shows
+            only that section, full width. Nothing competes for space. */}
+        <nav className="flex w-[210px] shrink-0 flex-col gap-1 border-r border-line bg-ox-bg p-3">
+          {SECTIONS.map((s) => {
+            const on = section === s.value;
+            return (
+              <button
+                key={s.value}
+                type="button"
+                onClick={() => setSection(s.value)}
+                className={`flex items-center gap-2.5 rounded-ox border px-3 py-2.5 text-left text-md transition-colors ${
+                  on
+                    ? 'border-accent/40 bg-accent/[0.12] text-accent'
+                    : 'border-transparent text-text-lo hover:border-ox-border-light hover:bg-ox-card hover:text-text-mid'
+                }`}
+              >
+                <s.icon className="h-4 w-4 shrink-0" />
+                {s.label}
+              </button>
+            );
+          })}
+        </nav>
+
+        <div className="dj-scroll min-h-0 flex-1 px-6 py-5">
+          <div className="mb-4">
+            <div className="text-lg leading-tight text-text-hi">{activeSection.label}</div>
+            <div className="mt-0.5 text-sm text-text-lo">{activeSection.hint}</div>
+          </div>
+          <AnimatePresence mode="wait">
           <motion.div
-            key={tab}
+            key={section}
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-            className="space-y-5"
+            className="flex flex-col gap-6"
           >
-            {tab === 'identity' && (
+            {section === 'identity' && (
               <>
                 <div className="grid grid-cols-2 gap-4">
                   <Input
@@ -431,7 +474,7 @@ export default function BoothModal({ open, booth, onClose }) {
               </>
             )}
 
-            {tab === 'audio' && (
+            {section === 'audio' && (
               <>
                 <div>
                   <SectionHeader>Falloff</SectionHeader>
@@ -579,10 +622,10 @@ export default function BoothModal({ open, booth, onClose }) {
               </>
             )}
 
-            {tab === 'access' && (
+            {section === 'access' && (
               <>
                 <div>
-                  <SectionHeader>Who may dj here</SectionHeader>
+                  <SectionHeader>Who may DJ here</SectionHeader>
                   <Dropdown
                     value={draft.permissions.mode}
                     options={modeOptions}
@@ -634,7 +677,7 @@ export default function BoothModal({ open, booth, onClose }) {
                 <div>
                   <SectionHeader>Features</SectionHeader>
                   <Card>
-                    <Row label="Soundboard" hint="Lets djs fire one-shot clips at this booth.">
+                    <Row label="Soundboard" hint="Lets DJs fire one-shot clips at this booth.">
                       <Toggle value={draft.soundboard !== false} onChange={(v) => patch({ soundboard: v })} />
                     </Row>
                   </Card>
@@ -642,7 +685,7 @@ export default function BoothModal({ open, booth, onClose }) {
               </>
             )}
 
-            {tab === 'effects' && (
+            {section === 'effects' && (
               <div>
                 <SectionHeader
                   right={
@@ -664,7 +707,7 @@ export default function BoothModal({ open, booth, onClose }) {
                     <EmptyState
                       icon={FiZap}
                       title="No emitters placed"
-                      hint="Lights, lasers, smoke and sparks render from these points. Place them on the ceiling and truss where the real fixtures would hang — djs control colour and intensity from the console."
+                      hint="Lights, lasers, smoke and sparks render from these points. Place them on the ceiling and truss where the real fixtures would hang — DJs control colour and intensity from the console."
                     />
                   </div>
                 ) : (
@@ -715,6 +758,7 @@ export default function BoothModal({ open, booth, onClose }) {
             )}
           </motion.div>
         </AnimatePresence>
+        </div>
       </div>
 
       {error ? (
@@ -723,14 +767,14 @@ export default function BoothModal({ open, booth, onClose }) {
         </div>
       ) : null}
 
-      <ModalFooter>
+      <div className="flex h-[74px] shrink-0 items-center justify-end gap-2.5 border-t border-line bg-[#141517] px-5">
         <Button onClick={onClose} disabled={busy}>
           Cancel
         </Button>
         <Button variant="primary" icon={FiFlag} onClick={submit} disabled={busy}>
           {busy ? 'Saving' : isNew ? 'Create booth' : 'Save changes'}
         </Button>
-      </ModalFooter>
-    </Modal>
+      </div>
+    </div>
   );
 }

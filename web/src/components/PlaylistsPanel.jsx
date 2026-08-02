@@ -251,9 +251,9 @@ export function PlaylistsPanel({ state, permissions, settings }) {
         </span>
 
         <div className="min-w-0 flex-1">
-          <p className="truncate text-xs font-semibold text-text-hi">{row.name}</p>
+          <p className="truncate text-sm font-semibold text-text-hi">{row.name}</p>
 
-          <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-2xs text-text-lo">
+          <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm text-text-lo">
             <span className="flex items-center gap-1">
               <Icon name="music" size={9} />
               <span className="tabular-nums">
@@ -357,8 +357,8 @@ export function PlaylistsPanel({ state, permissions, settings }) {
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="flex shrink-0 items-center justify-between gap-2 px-3.5 pt-3">
         <div className="min-w-0">
-          <p className="text-xs font-semibold text-text-hi">Saved sets</p>
-          <p className="mt-0.5 text-2xs text-text-lo">
+          <p className="text-sms font-semibold text-text-hi">Saved sets</p>
+          <p className="mt-0.5 text-sm text-text-lo">
             {queueTracks.length > 0
               ? `${queueTracks.length} ${queueTracks.length === 1 ? 'track' : 'tracks'} on the deck right now`
               : 'Nothing on the deck to save yet'}
@@ -398,8 +398,8 @@ export function PlaylistsPanel({ state, permissions, settings }) {
             <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl2 border border-white/10 bg-white/[0.04] text-text-lo">
               <Icon name="lock" size={20} />
             </span>
-            <p className="text-sm font-medium text-text-hi">Playlists are locked here</p>
-            <p className="mt-1 max-w-[250px] text-xs leading-relaxed text-text-mid">
+            <p className="text-md font-medium text-text-hi">Playlists are locked here</p>
+            <p className="mt-1 max-w-[250px] text-sm leading-relaxed text-text-mid">
               {NO_PERMISSION}.
             </p>
           </div>
@@ -422,8 +422,8 @@ export function PlaylistsPanel({ state, permissions, settings }) {
             <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl2 border border-danger/25 bg-danger/10 text-danger">
               <Icon name="warning" size={20} />
             </span>
-            <p className="text-sm font-medium text-text-hi">The list did not come back</p>
-            <p className="mt-1 max-w-[250px] text-xs leading-relaxed text-text-mid">
+            <p className="text-md font-medium text-text-hi">The list did not come back</p>
+            <p className="mt-1 max-w-[250px] text-sm leading-relaxed text-text-mid">
               The server did not answer in time. Try again in a moment.
             </p>
             <Button variant="soft" size="sm" icon="reset" className="mt-3" onClick={refresh}>
@@ -439,8 +439,8 @@ export function PlaylistsPanel({ state, permissions, settings }) {
                 <Icon name="playlists" size={18} />
               </span>
             </div>
-            <p className="text-sm font-medium text-text-hi">No saved sets yet</p>
-            <p className="mt-1 max-w-[254px] text-xs leading-relaxed text-text-mid">
+            <p className="text-md font-medium text-text-hi">No saved sets yet</p>
+            <p className="mt-1 max-w-[254px] text-sm leading-relaxed text-text-mid">
               Build a queue you like, then save it here so you can drop it back in with one
               click on your next shift.
             </p>
@@ -449,14 +449,14 @@ export function PlaylistsPanel({ state, permissions, settings }) {
           <div className="flex flex-col gap-4">
             {mine.length > 0 ? (
               <section>
-                <p className="mb-1.5 px-0.5 text-2xs font-medium text-text-lo">Your sets</p>
+                <p className="mb-1.5 px-0.5 text-sm font-medium text-text-lo">Your sets</p>
                 <ul className="flex flex-col gap-1.5">{mine.map(renderRow)}</ul>
               </section>
             ) : null}
 
             {shared.length > 0 ? (
               <section>
-                <p className="mb-1.5 px-0.5 text-2xs font-medium text-text-lo">Shared with you</p>
+                <p className="mb-1.5 px-0.5 text-sm font-medium text-text-lo">Shared with you</p>
                 <ul className="flex flex-col gap-1.5">{shared.map(renderRow)}</ul>
               </section>
             ) : null}
@@ -503,11 +503,11 @@ export function PlaylistsPanel({ state, permissions, settings }) {
 }
             {editor.mode === 'update' ? null : (
               <label className="block">
-                <span className="mb-1 flex items-baseline justify-between gap-2 text-xs font-medium text-text-mid">
+                <span className="mb-1 flex items-baseline justify-between gap-2 text-sm font-medium text-text-mid">
                   <span>Name</span>
                   <span
                     className={cx(
-                      'tabular-nums text-2xs font-normal',
+                      'tabular-nums text-sm font-normal',
                       nameBytes >= MAX_NAME_BYTES ? 'text-warn' : 'text-text-lo'
                     )}
                   >
@@ -522,7 +522,7 @@ export function PlaylistsPanel({ state, permissions, settings }) {
                   onChange={(event) =>
                     setEditor({ ...editor, name: clipToBytes(event.target.value, MAX_NAME_BYTES) })
                   }
-                  className="h-9 w-full rounded-lg border border-white/10 bg-black/30 px-2.5 text-sm text-text-hi outline-none transition-colors focus:border-accent/50"
+                  className="h-9 w-full rounded-lg border border-white/10 bg-black/30 px-2.5 text-md text-text-hi outline-none transition-colors focus:border-accent/50"
                 />
               </label>
             )}
@@ -531,7 +531,7 @@ export function PlaylistsPanel({ state, permissions, settings }) {
               <Switch
                 checked={editor.shared}
                 onChange={(next) => setEditor({ ...editor, shared: next })}
-                label="Share with other djs"
+                label="Share with other DJs"
                 description="Anyone who can use this booth will be able to load it, but not change it."
               />
             )}

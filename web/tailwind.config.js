@@ -7,9 +7,9 @@ export default {
         'accent-fg': 'rgb(var(--ox-accent-fg, 9 9 11) / <alpha-value>)',
         zinc: {
           100: '#e4e5e8',
-          200: '#c1c2c5',
-          300: '#c1c2c5',
-          400: '#909296',
+          200: '#dde0e5',
+          300: '#dde0e5',
+          400: '#bfc4cc',
           500: '#6b6e75',
           600: '#5c5f66',
           700: '#373a40',
@@ -26,10 +26,10 @@ export default {
           border: '#2c2e33',
           'border-light': '#373a40',
           'border-bright': '#5c5f66',
-          dim: '#909296',
-          muted: '#909296',
-          subtle: '#c1c2c5',
-          text: '#c1c2c5',
+          dim: '#bfc4cc',
+          muted: '#bfc4cc',
+          subtle: '#dde0e5',
+          text: '#dde0e5',
           bright: 'rgb(var(--ox-accent-rgb, 255 255 255) / <alpha-value>)',
           accent: 'rgb(var(--ox-accent-rgb, 255 255 255) / <alpha-value>)',
           'accent-dim': '#25262b',
@@ -49,9 +49,9 @@ export default {
         },
         line: '#2c2e33',
         text: {
-          hi: '#e4e5e8',
-          mid: '#c1c2c5',
-          lo: '#909296'
+          hi: '#f5f7fa',
+          mid: '#dde0e5',
+          lo: '#bfc4cc'
         },
         accent: 'rgb(var(--ox-accent-rgb, 255 255 255) / <alpha-value>)',
         ok: '#4ade80',
@@ -59,24 +59,28 @@ export default {
         danger: '#f87171'
       },
       fontFamily: {
-        sans: [
-          'Google Sans',
-          'system-ui',
-          '-apple-system',
-          'Segoe UI',
-          'Roboto',
-          'sans-serif'
-        ],
-        mono: ['Google Sans', 'system-ui', 'sans-serif']
+        sans: ['Nexa Book', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+        mono: ['Nexa Book', 'system-ui', 'sans-serif']
       },
       borderRadius: {
-        ox: '8px',
-        'ox-lg': '12px',
-        'ox-sm': '6px',
-        xl2: '12px'
+        ox: '5px',
+        'ox-lg': '10px',
+        'ox-sm': '4px',
+        xl2: '10px',
+        md: '4px',
+        lg: '5px',
+        xl: '10px',
+        '2xl': '10px'
       },
       fontSize: {
-        '2xs': ['11px', { lineHeight: '14px' }]
+        '2xs': ['12.5px', { lineHeight: '17px' }],
+        xs: ['13.5px', { lineHeight: '19px' }],
+        sm: ['14.5px', { lineHeight: '21px' }],
+        base: ['15.5px', { lineHeight: '22px' }],
+        md: ['15px', { lineHeight: '21px' }],
+        lg: ['17.5px', { lineHeight: '25px' }],
+        xl: ['20px', { lineHeight: '28px' }],
+        '2xl': ['24px', { lineHeight: '32px' }]
       },
       zIndex: {
         base: '0',

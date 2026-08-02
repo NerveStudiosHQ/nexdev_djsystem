@@ -193,7 +193,7 @@ export function App() {
           <div className="flex min-h-0 flex-1">
             <NavRail tabs={tabs} value={tab} onChange={setTab} />
 
-            <div className="flex min-h-0 w-[404px] shrink-0 flex-col border-r border-[#2c2e33]">
+            <div className="flex min-h-0 w-[452px] shrink-0 flex-col border-r border-[#2c2e33]">
               <Deck state={state} permissions={permissions} settings={settings} />
             </div>
 

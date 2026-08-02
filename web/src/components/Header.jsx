@@ -31,31 +31,23 @@ export function Header({ state, permissions, settings }) {
   return (
     <header
       {...drag.handleProps}
-      className="relative flex shrink-0 select-none items-center gap-2.5 px-3.5 pt-3.5 pb-3"
+      // Chrome band: same header treatment as the elevator panel — darker strip,
+      // hairline underneath, gradient accent tile, title over a caption.
+      className="relative flex h-[72px] shrink-0 select-none items-center gap-3.5 border-b border-line bg-ox-bg px-5"
     >
-      <span
-        className={cx(
-          'relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border',
-          status.tone === 'live'
-            ? 'border-accent/40 bg-accent/[0.15] text-accent'
-            : 'border-white/10 bg-white/[0.05] text-text-mid'
-        )}
-      >
-        <Icon name="disc" size={17} className={status.tone === 'live' ? 'animate-spin-slow' : ''} />
-        {status.tone === 'live' ? (
-          <span className="absolute -inset-0.5 rounded-xl border border-accent/30 animate-pulse-soft" />
-        ) : null}
+      <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-ox border border-ox-border-light bg-ox-card text-accent">
+        <Icon name="disc" size={20} className={status.tone === 'live' ? 'animate-spin-slow' : ''} />
       </span>
 
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
-          <h1 className="min-w-0 truncate text-md font-semibold leading-tight text-text-hi">
+          <h1 className="min-w-0 truncate text-lg leading-tight text-text-hi">
             {truncate(label, 34)}
           </h1>
 
           <span
             className={cx(
-              'flex shrink-0 items-center gap-1 rounded-full border px-1.5 py-0.5 text-2xs font-medium',
+              'flex h-[19px] shrink-0 items-center gap-1 rounded-ox-sm border px-1.5 text-2xs font-medium',
               status.tone === 'live'
                 ? 'border-ok/30 bg-ok/10 text-ok'
                 : status.tone === 'paused'
@@ -77,7 +69,7 @@ export function Header({ state, permissions, settings }) {
           </span>
         </div>
 
-        <div className="mt-0.5 flex items-center gap-2 text-xs text-text-lo">
+        <div className="mt-1 flex items-center gap-2.5 text-sm text-text-lo">
           {djName ? (
             <span className="flex min-w-0 items-center gap-1">
               <Icon name="headphones" size={12} className="shrink-0" />
@@ -86,13 +78,13 @@ export function Header({ state, permissions, settings }) {
           ) : (
             <span className="flex items-center gap-1">
               <Icon name="microphone" size={12} />
-              No dj on the decks
+              No DJ on the decks
             </span>
           )}
 
           {permissions.isAdmin ? (
             <Tooltip label="You have admin rights at this booth">
-              <span className="flex items-center gap-1 rounded-full border border-accent/25 bg-accent/10 px-1.5 text-2xs font-medium text-accent">
+              <span className="flex h-[19px] items-center gap-1 rounded-ox-sm border border-accent/25 bg-accent/10 px-1.5 text-2xs font-medium text-accent">
                 <Icon name="shield" size={10} />
                 Admin
               </span>
@@ -101,17 +93,17 @@ export function Header({ state, permissions, settings }) {
         </div>
       </div>
 
-      <div className="flex shrink-0 items-center gap-1">
+      <div className="flex shrink-0 items-center gap-1.5">
         <Tooltip label={`${listeners} ${listeners === 1 ? 'person is' : 'people are'} listening nearby`}>
-          <span className="flex h-7 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-2 text-xs font-medium text-text-mid">
-            <Icon name="users" size={12} />
+          <span className="flex h-[42px] items-center gap-2 rounded-ox border border-ox-border-light bg-ox-card px-3 text-md text-text-mid">
+            <Icon name="users" size={19} />
             <span className="tabular-nums">{listeners}</span>
           </span>
         </Tooltip>
 
         <Button
           variant="ghost"
-          size="sm"
+          size="md"
           iconOnly
           icon={streamer ? 'eye-off' : 'eye'}
           active={streamer}
@@ -126,7 +118,7 @@ export function Header({ state, permissions, settings }) {
 
         <Button
           variant="ghost"
-          size="sm"
+          size="md"
           iconOnly
           icon="close"
           label="Close the console"

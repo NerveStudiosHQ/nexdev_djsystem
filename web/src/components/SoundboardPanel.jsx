@@ -235,8 +235,8 @@ export function SoundboardPanel({ state, permissions, active }) {
         <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl2 border border-white/10 bg-white/[0.04] text-text-lo">
           <Icon name="blocked" size={20} />
         </span>
-        <p className="text-sm font-medium text-text-hi">The soundboard is off here</p>
-        <p className="mt-1 max-w-[254px] text-xs leading-relaxed text-text-mid">
+        <p className="text-md font-medium text-text-hi">The soundboard is off here</p>
+        <p className="mt-1 max-w-[254px] text-sm leading-relaxed text-text-mid">
           This booth has no soundboard configured.
         </p>
       </div>
@@ -249,8 +249,8 @@ export function SoundboardPanel({ state, permissions, active }) {
         <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl2 border border-white/10 bg-white/[0.04] text-text-lo">
           <Icon name="soundboard" size={20} />
         </span>
-        <p className="text-sm font-medium text-text-hi">No pads at this booth</p>
-        <p className="mt-1 max-w-[254px] text-xs leading-relaxed text-text-mid">
+        <p className="text-md font-medium text-text-hi">No pads at this booth</p>
+        <p className="mt-1 max-w-[254px] text-sm leading-relaxed text-text-mid">
           The soundboard is on for this location, but no sounds have been configured for it
           yet.
         </p>
@@ -265,10 +265,10 @@ export function SoundboardPanel({ state, permissions, active }) {
       {!can ? (
         <div className="mb-3 flex items-start gap-2 rounded-xl border border-warn/25 bg-warn/10 p-2.5">
           <Icon name="lock" size={14} className="mt-0.5 shrink-0 text-warn" />
-          <p className="text-2xs leading-relaxed text-text-mid">{NO_PERMISSION}.</p>
+          <p className="text-sm leading-relaxed text-text-mid">{NO_PERMISSION}.</p>
         </div>
       ) : (
-        <p className="mb-2 px-0.5 text-2xs text-text-lo">
+        <p className="mb-2 px-0.5 text-sm text-text-lo">
           Press a pad, or use the number keys 1 to 9 while this tab is open.
         </p>
       )}
@@ -277,7 +277,7 @@ export function SoundboardPanel({ state, permissions, active }) {
         {groups.map((group) => (
           <section key={group.name}>
             {groups.length > 1 ? (
-              <p className="mb-1.5 px-0.5 text-2xs font-medium text-text-lo">{group.name}</p>
+              <p className="mb-1.5 px-0.5 text-sm font-medium text-text-lo">{group.name}</p>
             ) : null}
 
             <div className="grid grid-cols-5 gap-2">
@@ -343,7 +343,7 @@ export function SoundboardPanel({ state, permissions, active }) {
                       {busy ? <CooldownRing ms={cooldown} /> : null}
                     </span>
 
-                    <span className="relative w-full truncate text-2xs font-medium text-text-hi">
+                    <span className="relative w-full truncate text-sm font-medium text-text-hi">
                       {pad.label}
                     </span>
 

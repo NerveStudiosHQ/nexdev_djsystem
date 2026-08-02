@@ -8,8 +8,8 @@ export function usePanelDrag() {
   return useContext(PanelDragContext);
 }
 
-const WIDTH = 1180;
-const HEIGHT = 676;
+const WIDTH = 1300;
+const HEIGHT = 748;
 
 export function Panel({ closing = false, children }) {
   return (

@@ -155,7 +155,7 @@ function RowArt({ track, redact }) {
         : null;
 
   return (
-    <span className="relative block h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-white/10 bg-bg-700">
+    <span className="relative block h-14 w-14 shrink-0 overflow-hidden rounded-ox border border-white/10 bg-bg-700">
       {source ? (
         <img
           src={source}
@@ -203,11 +203,11 @@ function EmptyQueue({ can }) {
         />
       </div>
 
-      <p className="text-sm font-medium text-text-hi">The queue is empty</p>
-      <p className="mt-1 max-w-[260px] text-xs leading-relaxed text-text-mid">
+      <p className="text-lg text-text-hi">The queue is empty</p>
+      <p className="mt-1.5 max-w-[300px] text-sm leading-relaxed text-text-mid">
         {can
           ? 'Paste a YouTube link or a direct audio link above and it will drop straight onto the deck.'
-          : 'Only the dj on the decks can add tracks to this booth right now.'}
+          : 'Only the DJ on the decks can add tracks to this booth right now.'}
       </p>
     </div>
   );
@@ -300,7 +300,7 @@ export function QueuePanel({ state, permissions, settings }) {
               }
             }}
             className={cx(
-              'min-w-0 flex-1 bg-transparent text-sm text-text-hi outline-none placeholder:text-text-lo',
+              'min-w-0 flex-1 bg-transparent text-md text-text-hi outline-none placeholder:text-text-lo',
               streamer && draft.length > 0 && 'dj-redact',
               !can && 'cursor-not-allowed'
             )}
@@ -308,7 +308,7 @@ export function QueuePanel({ state, permissions, settings }) {
 
           <Button
             variant="ghost"
-            size="sm"
+            size="md"
             iconOnly
             icon="paste"
             label="Paste from the clipboard"
@@ -320,7 +320,7 @@ export function QueuePanel({ state, permissions, settings }) {
 
           <Button
             variant={check.ok ? 'primary' : 'soft'}
-            size="sm"
+            size="md"
             icon="plus"
             label="Add to queue"
             disabled={!can || !check.ok}
@@ -332,7 +332,7 @@ export function QueuePanel({ state, permissions, settings }) {
           </Button>
         </div>
 
-        <div className="mt-1.5 flex min-h-[16px] items-center gap-1.5 px-1 text-2xs">
+        <div className="mt-2 flex min-h-[18px] items-center gap-1.5 px-1 text-sm">
           {check.error ? (
             <span className="flex items-center gap-1.5 text-danger">
               <Icon name="warning" size={11} className="shrink-0" />
@@ -357,12 +357,12 @@ export function QueuePanel({ state, permissions, settings }) {
 
       <div className="mt-2.5 flex shrink-0 items-center justify-between gap-2 px-3.5">
         <div className="flex min-w-0 items-center gap-2">
-          <span className="text-[13px] font-semibold text-text-hi">Up next</span>
-          <span className="rounded-full border border-white/10 bg-white/[0.05] px-1.5 text-2xs font-medium tabular-nums text-text-mid">
+          <span className="text-lg text-text-hi">Up next</span>
+          <span className="rounded-ox-sm border border-ox-border-light bg-ox-card px-2 py-0.5 text-sm tabular-nums text-text-mid">
             {queue.length}
           </span>
           {totals.seconds > 0 ? (
-            <span className="flex items-center gap-1 text-2xs tabular-nums text-text-lo">
+            <span className="flex items-center gap-1.5 text-sm tabular-nums text-text-lo">
               <Icon name="timer" size={10} />
               {totals.unknown > 0 ? 'over ' : ''}
               {formatTime(totals.seconds)}
@@ -372,7 +372,7 @@ export function QueuePanel({ state, permissions, settings }) {
 
         <Button
           variant="ghost"
-          size="xs"
+          size="md"
           icon="trash"
           label="Clear the queue"
           disabled={!can || queue.length === 0}
@@ -389,16 +389,19 @@ export function QueuePanel({ state, permissions, settings }) {
         {queue.length === 0 ? (
           <EmptyQueue can={can} />
         ) : (
-          <ul className="flex flex-col gap-1">
+          <ul className="flex flex-col gap-1.5">
             {queue.map((entry, index) => (
+              // Same row treatment as an elevator floor: raised card surface,
+              // hairline border, accent-tinted border on hover.
               <li
                 key={`${entry.uid}-${index}`}
                 className={cx(
-                  'group relative flex items-center gap-3 rounded-xl border border-transparent px-2 py-2',
-                  'transition-colors duration-150 ease-swift hover:border-white/[0.08] hover:bg-white/[0.045]'
+                  'group relative flex items-center gap-3.5 rounded-ox border border-ox-border-light bg-ox-card px-3 py-2.5',
+                  'shadow-[inset_0_1px_0_rgba(255,255,255,0.03)] transition-colors duration-150 ease-swift',
+                  'hover:border-accent/40 hover:bg-ox-elevated'
                 )}
               >
-                <span className="w-4 shrink-0 text-center text-2xs font-medium tabular-nums text-text-lo">
+                <span className="w-6 shrink-0 text-center text-md tabular-nums text-text-lo">
                   {index + 1}
                 </span>
 
@@ -406,12 +409,12 @@ export function QueuePanel({ state, permissions, settings }) {
 
                 <div className="min-w-0 flex-1">
                   <Tooltip label={streamer ? HIDDEN_LABEL : truncate(entry.url, 78)}>
-                    <span className="block w-full truncate text-xs font-medium text-text-hi">
+                    <span className="block w-full truncate text-md text-text-hi">
                       {maskTitle(entry.title, streamer)}
                     </span>
                   </Tooltip>
 
-                  <span className="mt-0.5 flex items-center gap-1.5 text-2xs text-text-lo">
+                  <span className="mt-1 flex items-center gap-1.5 text-sm text-text-lo">
                     <Icon name={entry.kind === 'direct' ? 'link' : 'youtube'} size={9} />
                     {entry.addedBy ? (
                       <span className={cx('max-w-[110px] truncate', streamer && 'dj-redact')}>
@@ -429,7 +432,7 @@ export function QueuePanel({ state, permissions, settings }) {
                 <div className="flex shrink-0 items-center gap-0.5 opacity-0 transition-opacity duration-150 group-hover:opacity-100 focus-within:opacity-100">
                   <Button
                     variant="ghost"
-                    size="xs"
+                    size="md"
                     iconOnly
                     icon="play-circle"
                     label="Play this track now"
@@ -440,7 +443,7 @@ export function QueuePanel({ state, permissions, settings }) {
                   />
                   <Button
                     variant="ghost"
-                    size="xs"
+                    size="md"
                     iconOnly
                     icon="up"
                     label="Move this track up"
@@ -451,7 +454,7 @@ export function QueuePanel({ state, permissions, settings }) {
                   />
                   <Button
                     variant="ghost"
-                    size="xs"
+                    size="md"
                     iconOnly
                     icon="down"
                     label="Move this track down"
@@ -462,7 +465,7 @@ export function QueuePanel({ state, permissions, settings }) {
                   />
                   <Button
                     variant="ghost"
-                    size="xs"
+                    size="md"
                     iconOnly
                     icon="trash"
                     label="Remove this track"

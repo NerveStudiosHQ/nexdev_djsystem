@@ -1,9 +1,11 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
+import { ThemeProvider } from '@mui/material/styles';
 
 import './index.css';
 import './lib/audio.js';
 
+import theme from './theme.js';
 import App from './App.jsx';
 import { applySettingsToDom, getStoreSnapshot, subscribeStore } from './lib/store.js';
 import { initUiScale } from './lib/scale.js';
@@ -78,8 +80,12 @@ function getContainer() {
   return container;
 }
 
+// No CssBaseline: index.css already owns the transparent page and the reset,
+// and CssBaseline would paint the body opaque over the game world.
 createRoot(getContainer()).render(
-  <Boundary>
-    <App />
-  </Boundary>
+  <ThemeProvider theme={theme}>
+    <Boundary>
+      <App />
+    </Boundary>
+  </ThemeProvider>
 );

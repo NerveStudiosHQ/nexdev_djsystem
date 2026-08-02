@@ -29,7 +29,7 @@ export function DevSurfaceSwitch() {
 
       <button type="button" onClick={showConsole} className={`${base} ${!admin.open ? on : off}`}>
         <FiMusic className="h-3.5 w-3.5" />
-        Dj console
+        DJ console
       </button>
 
       <button type="button" onClick={showAdmin} className={`${base} ${admin.open ? on : off}`}>

@@ -59,18 +59,18 @@ export default function AdminApp() {
       exit={{ opacity: 0, scale: 0.97, y: 8 }}
       transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
       style={{ pointerEvents: hidden ? 'none' : 'auto' }}
-      className="ox-panel relative flex h-[700px] w-[1100px] flex-col overflow-hidden shadow-panel"
+      className="ox-panel relative flex h-[840px] w-[1460px] flex-col overflow-hidden shadow-panel"
     >
-      <header className="flex h-[64px] shrink-0 items-center justify-between gap-4 rounded-t-[12px] border-b border-[#2c2e33] bg-[#141517] px-5">
-        <div className="flex min-w-0 items-center gap-3">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-ox border border-white bg-white">
-            <FiMusic className="h-5 w-5 text-accent-fg" />
+      {/* Chrome band matching the elevator panel header: gradient accent tile,
+          title over a caption, hairline underneath. */}
+      <header className="flex h-[72px] shrink-0 items-center justify-between gap-5 rounded-t-[10px] border-b border-[#2c2e33] bg-[#141517] px-5">
+        <div className="flex min-w-0 items-center gap-3.5">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-ox border border-ox-border-light bg-ox-card text-accent">
+            <FiMusic className="h-5 w-5" />
           </div>
           <div className="min-w-0">
-            <div className="whitespace-nowrap text-[17px] font-bold leading-tight text-white">
-              Booth manager
-            </div>
-            <div className="whitespace-nowrap text-[13px] text-zinc-400">Dj system administration</div>
+            <div className="whitespace-nowrap text-lg leading-tight text-text-hi">Booth manager</div>
+            <div className="mt-0.5 whitespace-nowrap text-sm text-text-lo">DJ system administration</div>
           </div>
         </div>
 

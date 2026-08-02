@@ -1,8 +1,17 @@
-@import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Bundled locally rather than pulled from Google Fonts — a remote @import
+   fails on any server whose CEF has no outbound access, which silently drops
+   the whole UI back to a system face. */
+@font-face {
+  font-family: 'Nexa Book';
+  src: url('../fonts/Nexa-Book.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
 
 :root {
   --ox-accent-rgb: 124 92 255;
@@ -21,14 +30,29 @@ body,
   margin: 0;
   padding: 0;
   height: 100%;
-  font-family: 'Google Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  font-size: 15px;
+  font-family: 'Nexa Book', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13.5px;
+  /* Grayscale AA, NOT subpixel: the NUI page is transparent, and Chrome
+     cannot resolve RGB subpixel antialiasing when compositing onto
+     transparency — it emits colour fringing on every glyph edge.
+     paint-order keeps the fill on top of the stroke so the weight reads as a
+     thicker glyph rather than a doubled outline. */
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  color: #c1c2c5;
+  -webkit-text-stroke-width: 0.3px;
+  paint-order: stroke fill;
+  color: #e9ecef;
   user-select: none;
   overflow: hidden;
-  letter-spacing: -0.006em;
+  letter-spacing: normal;
+}
+
+/* Small text muddies at the full stroke width. */
+.text-2xs,
+.text-xs,
+[class*='text-[10px]'],
+[class*='text-[11px]'],
+[class*='text-[12px]'] {
+  -webkit-text-stroke-width: 0.18px;
 }
 
 #root {
@@ -85,7 +109,7 @@ select {
 }
 input::placeholder,
 textarea::placeholder {
-  color: #5c5f66;
+  color: #8b9099;
 }
 
 @layer components {
@@ -130,12 +154,13 @@ textarea::placeholder {
            text-[14px] font-semibold transition-all duration-150 active:scale-[0.98]
            disabled:pointer-events-none disabled:opacity-50;
     height: 44px;
-    background: rgb(var(--ox-accent-rgb));
-    border: 1px solid rgb(var(--ox-accent-rgb));
-    color: rgb(var(--ox-accent-fg));
+    background: rgb(var(--ox-accent-rgb) / 0.14);
+    border: 1px solid rgb(var(--ox-accent-rgb) / 0.45);
+    color: rgb(var(--ox-accent-rgb));
   }
   .ox-btn-primary:hover {
-    filter: brightness(0.85);
+    background: rgb(var(--ox-accent-rgb) / 0.22);
+    border-color: rgb(var(--ox-accent-rgb) / 0.6);
   }
 
   .ox-btn-danger {
@@ -173,7 +198,7 @@ textarea::placeholder {
     color: #c1c2c5;
   }
   .ox-input::placeholder {
-    color: #5c5f66;
+    color: #8b9099;
     font-weight: 400;
   }
   .ox-input:focus {
@@ -188,8 +213,8 @@ textarea::placeholder {
   }
 
   .ox-label {
-    @apply mb-2 block text-[14px] font-semibold;
-    color: #c1c2c5;
+    @apply mb-2 block text-sm;
+    color: #dde0e5;
   }
   .ox-divider {
     width: 100%;
@@ -197,8 +222,8 @@ textarea::placeholder {
     background: #2c2e33;
   }
   .ox-section-header {
-    @apply text-[12px] font-semibold;
-    color: #909296;
+    @apply text-xs;
+    color: #bfc4cc;
   }
 
   .dj-glass {

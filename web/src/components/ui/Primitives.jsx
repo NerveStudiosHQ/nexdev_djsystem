@@ -42,16 +42,18 @@ export function Modal({ open, onClose, children, zIndex = 50, width = 540, close
 
 export function ModalHeader({ icon: Icon, title, subtitle, right }) {
   return (
-    <div className="flex shrink-0 items-start justify-between gap-3 rounded-t-[12px] border-b border-[#2c2e33] bg-[#141517] px-5 py-4">
-      <div className="flex min-w-0 items-center gap-3">
+    // Same chrome band as the elevator admin form: gradient accent tile,
+    // title over a caption, hairline underneath.
+    <div className="flex h-[72px] shrink-0 items-center justify-between gap-4 rounded-t-[10px] border-b border-[#2c2e33] bg-[#141517] px-5">
+      <div className="flex min-w-0 items-center gap-3.5">
         {Icon && (
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-ox border border-[#373a40] bg-[#25262b]">
-            <Icon className="h-5 w-5 text-white" />
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-ox border border-ox-border-light bg-ox-card text-accent">
+            <Icon className="h-5 w-5" />
           </div>
         )}
         <div className="min-w-0">
-          <h3 className="truncate text-[19px] font-bold leading-tight text-white">{title}</h3>
-          {subtitle && <p className="mt-1 text-[13px] font-medium text-zinc-400">{subtitle}</p>}
+          <h3 className="truncate text-lg leading-tight text-text-hi">{title}</h3>
+          {subtitle && <p className="mt-0.5 truncate text-sm text-text-lo">{subtitle}</p>}
         </div>
       </div>
       {right}
@@ -65,7 +67,7 @@ export function ModalBody({ className = '', children }) {
 
 export function ModalFooter({ children }) {
   return (
-    <div className="flex shrink-0 justify-end gap-2.5 rounded-b-[12px] border-t border-[#2c2e33] bg-[#141517] px-5 py-3.5">
+    <div className="flex shrink-0 items-center justify-end gap-2.5 rounded-b-[10px] border-t border-[#2c2e33] bg-[#141517] px-5 py-3.5">
       {children}
     </div>
   );
@@ -81,12 +83,12 @@ export function Card({ className = '', children }) {
 
 export function Row({ label, hint, children, className = '' }) {
   return (
-    <div className={`flex min-h-[60px] items-center justify-between gap-4 py-2.5 ${className}`}>
-      <div className="flex min-w-0 flex-col">
-        <span className="text-[15px] font-medium leading-snug text-[#c1c2c5]">{label}</span>
-        {hint ? <span className="mt-0.5 text-[13px] leading-snug text-[#909296]">{hint}</span> : null}
+    <div className={`flex min-h-[62px] items-center justify-between gap-5 py-3 ${className}`}>
+      <div className="flex min-w-0 flex-[1_1_58%] flex-col">
+        <span className="text-md leading-snug text-text-mid">{label}</span>
+        {hint ? <span className="mt-1 text-sm leading-snug text-text-mid">{hint}</span> : null}
       </div>
-      <div className="flex flex-shrink-0 items-center gap-2">{children}</div>
+      <div className="flex flex-shrink-0 items-center justify-end gap-2">{children}</div>
     </div>
   );
 }
@@ -94,7 +96,7 @@ export function Row({ label, hint, children, className = '' }) {
 export function SectionHeader({ children, right }) {
   return (
     <div className="mb-2 flex min-h-[24px] items-center justify-between px-1">
-      <span className="text-[12px] font-semibold text-[#909296]">{children}</span>
+      <span className="text-md text-text-lo">{children}</span>
       {right}
     </div>
   );
@@ -146,11 +148,11 @@ export function IconButton({ icon: Icon, label, className = '', tone = 'default'
       title={label}
       whileTap={props.disabled ? undefined : { scale: 0.9 }}
       transition={spring}
-      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-ox border transition-colors
+      className={`flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-ox border transition-colors
         disabled:pointer-events-none disabled:opacity-50 ${tones[tone] || tones.default} ${className}`}
       {...props}
     >
-      <Icon className="h-4 w-4" />
+      <Icon className="h-[19px] w-[19px]" />
     </motion.button>
   );
 }
@@ -160,7 +162,7 @@ export function Input({ label, hint, className = '', ...props }) {
     <div>
       {label && <label className="ox-label">{label}</label>}
       <input className={`ox-input ${className}`} {...props} />
-      {hint && <p className="mt-1.5 text-[12px] text-[#909296]">{hint}</p>}
+      {hint && <p className="mt-1.5 text-sm text-text-lo">{hint}</p>}
     </div>
   );
 }
@@ -418,19 +420,19 @@ export function Tag({ children, onRemove }) {
 export function StatCard({ icon: Icon, title, value, hint }) {
   const shown = useCountUp(value);
   return (
-    <motion.div variants={fadeUp} transition={spring} className="ox-card ox-card-hover relative overflow-hidden px-5">
+    <motion.div variants={fadeUp} transition={spring} className="ox-card ox-card-hover relative overflow-hidden px-3.5">
       <div className="divide-y divide-[#2c2e33]">
-        <div className="flex items-center justify-between py-3">
-          <h3 className="text-[15px] font-semibold text-zinc-300">{title}</h3>
+        <div className="flex items-center justify-between py-2.5">
+          <h3 className="text-md text-text-mid">{title}</h3>
           {Icon && (
-            <div className="flex h-10 w-10 items-center justify-center rounded-ox border border-white bg-white">
-              <Icon className="h-4 w-4 text-accent-fg" />
+            <div className="flex h-7 w-7 items-center justify-center rounded-ox border border-ox-border-light bg-ox-surface text-accent">
+              <Icon className="h-3.5 w-3.5" />
             </div>
           )}
         </div>
-        <div className="py-4">
-          <div className="font-mono text-[36px] font-bold leading-none tabular-nums text-white">{shown}</div>
-          {hint && <div className="mt-2 text-[14px] text-zinc-500">{hint}</div>}
+        <div className="py-3">
+          <div className="text-2xl leading-none tabular-nums text-text-hi">{shown}</div>
+          {hint && <div className="mt-1.5 text-sm text-text-lo">{hint}</div>}
         </div>
       </div>
     </motion.div>

@@ -203,10 +203,10 @@ function ColorRow({ group, color, mode, patch, disabled, open, onToggle, animate
         )}
       >
         <Preview mode={mode} color={shown} animate={animate} className="h-5 w-8 shrink-0" />
-        <span className="min-w-0 flex-1 truncate text-xs font-medium text-text-mid">
+        <span className="min-w-0 flex-1 truncate text-sm font-medium text-text-mid">
           {mode === 'rgb' ? 'Cycle base colour' : 'Colour'}
         </span>
-        <span className="shrink-0 text-2xs tabular-nums text-text-lo">{rgbToHex(shown)}</span>
+        <span className="shrink-0 text-sm tabular-nums text-text-lo">{rgbToHex(shown)}</span>
         <Icon name={open ? 'chevron-up' : 'chevron-down'} size={13} className="shrink-0 text-text-lo" />
       </button>
 
@@ -252,10 +252,10 @@ function Card({ icon, title, subtitle, enabled, onToggle, disabled, reason, tint
         </span>
 
         <div className="min-w-0 flex-1">
-          <p className={cx('truncate text-xs font-semibold', disabled ? 'text-text-lo' : 'text-text-hi')}>
+          <p className={cx('truncate text-sm font-semibold', disabled ? 'text-text-lo' : 'text-text-hi')}>
             {title}
           </p>
-          <p className="mt-0.5 truncate text-2xs text-text-lo">{subtitle}</p>
+          <p className="mt-0.5 truncate text-sm text-text-lo">{subtitle}</p>
         </div>
 
         <Switch
@@ -337,10 +337,10 @@ export function EffectsPanel({ state, permissions, settings }) {
         </span>
 
         <div className="min-w-0 flex-1">
-          <p className={cx('text-xs font-semibold', blocked ? 'text-text-lo' : 'text-text-hi')}>
+          <p className={cx('text-sms font-semibold', blocked ? 'text-text-lo' : 'text-text-hi')}>
             Effects rig
           </p>
-          <p className="mt-0.5 text-2xs text-text-lo">
+          <p className="mt-0.5 text-sm text-text-lo">
             {master
               ? `${activeCount} of 5 ${activeCount === 1 ? 'effect' : 'effects'} running`
               : 'Everything is off — nothing is drawn in the world'}
@@ -358,7 +358,7 @@ export function EffectsPanel({ state, permissions, settings }) {
 
       {presets.length > 0 ? (
         <div className="mb-2.5">
-          <p className="mb-1.5 px-0.5 text-2xs font-medium text-text-lo">Presets</p>
+          <p className="mb-1.5 px-0.5 text-sm font-medium text-text-lo">Presets</p>
           <div className="flex flex-wrap gap-1.5">
             {presets.map((preset) => (
               <Button
@@ -656,7 +656,7 @@ export function EffectsPanel({ state, permissions, settings }) {
         >
           <div className="flex items-start gap-2 rounded-lg border border-warn/25 bg-warn/10 p-2">
             <Icon name="alert" size={13} className="mt-0.5 shrink-0 text-warn" />
-            <p className="text-2xs leading-relaxed text-text-mid">
+            <p className="text-sm leading-relaxed text-text-mid">
               Fast strobing is uncomfortable for some players. Keep the rate low unless the
               room asked for it.
             </p>
@@ -682,7 +682,7 @@ export function EffectsPanel({ state, permissions, settings }) {
       {blocked ? (
         <div className="mt-2.5 flex items-start gap-2 rounded-xl border border-white/[0.07] bg-white/[0.02] p-2.5">
           <Icon name="lock" size={14} className="mt-0.5 shrink-0 text-text-lo" />
-          <p className="text-2xs leading-relaxed text-text-mid">{NO_PERMISSION}.</p>
+          <p className="text-sm leading-relaxed text-text-mid">{NO_PERMISSION}.</p>
         </div>
       ) : null}
     </div>
