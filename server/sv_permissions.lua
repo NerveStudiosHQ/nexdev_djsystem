@@ -69,10 +69,14 @@ end
 
 local function aceAllowed(src, object)
     if type(object) ~= 'string' or #object == 0 or #object > 128 then return false end
-    -- IsPlayerAceAllowed takes the player source as a STRING. Passing the raw
-    -- number makes the native return false for everyone, silently.
+
+    -- IsPlayerAceAllowed takes the player source as a STRING, and it does not
+    -- always hand back a boolean — it can return 1/0. `allowed == true` is
+    -- therefore false for a granted ace, so normalise instead of comparing.
     local ok, allowed = pcall(IsPlayerAceAllowed, tostring(src), object)
-    return ok and allowed == true
+    if not ok then return false end
+    if type(allowed) == 'number' then return allowed ~= 0 end
+    return allowed == true
 end
 
 --- Reads a server convar, falling back to the Config value when unset. Lets an
@@ -628,8 +632,8 @@ RegisterCommand('djperms', function(source, args)
     print(('^5[nexdev_djsystem]^7 ace report for ^5%s^7 (id %s)'):format(name, tostring(src)))
     print(('  convar nexdev_djsystem_admin_ace   = %q'):format(GetConvar('nexdev_djsystem_admin_ace', '<unset>')))
     print(('  convar nexdev_djsystem_creator_ace = %q'):format(GetConvar('nexdev_djsystem_creator_ace', '<unset>')))
-    print(('  admin ace object checked   = %q -> %s'):format(adminObj, tostring(IsPlayerAceAllowed(tostring(src), adminObj))))
-    print(('  creator ace object checked = %q -> %s'):format(creatorObj, tostring(IsPlayerAceAllowed(tostring(src), creatorObj))))
+    print(('  admin ace object checked   = %q -> %s'):format(adminObj, tostring(aceAllowed(src, adminObj))))
+    print(('  creator ace object checked = %q -> %s'):format(creatorObj, tostring(aceAllowed(src, creatorObj))))
     print(('  Perm.IsAdmin   = %s'):format(tostring(Perm.IsAdmin(src))))
     print(('  Perm.IsCreator = %s'):format(tostring(Perm.IsCreator(src))))
 end, false)

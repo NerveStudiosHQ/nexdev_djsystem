@@ -21,8 +21,11 @@ local function isAdmin(src)
     end
 
     local ace = (Config and Config.Permissions and Config.Permissions.adminAce) or 'nexdev_djsystem.admin'
+    -- The native can return 1/0 rather than a boolean, so never compare to true.
     local ok, allowed = pcall(IsPlayerAceAllowed, tostring(src), ace)
-    return ok and allowed == true
+    if not ok then return false end
+    if type(allowed) == 'number' then return allowed ~= 0 end
+    return allowed == true
 end
 
 local function normaliseSource(src)
