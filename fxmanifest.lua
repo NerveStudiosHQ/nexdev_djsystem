@@ -54,5 +54,5 @@ files {
 dependencies {
     'ox_lib',
     'oxmysql',
-    -- 'xsound',
+    -- 'xsound', -- Only uncomment if you are using this resource for media playback
 }
