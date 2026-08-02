@@ -122,17 +122,6 @@ export function Platter({ size = 210, artwork, playing, streamer, onArtError, en
         />
       </div>
 
-      <span
-        aria-hidden="true"
-        className="absolute left-1/2 top-1/2 rounded-full border border-[#4a4d54]"
-        style={{
-          width: 12,
-          height: 12,
-          marginLeft: -6,
-          marginTop: -6,
-          backgroundImage: 'linear-gradient(150deg, #6a6d75, #2a2c31)'
-        }}
-      />
 
       <span
         aria-hidden="true"
