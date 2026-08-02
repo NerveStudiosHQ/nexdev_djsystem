@@ -7,11 +7,6 @@ saved playlists and an in-game location builder.
 Built on `ox_lib`, `oxmysql`, `ox_target` and `ox_inventory`. Framework agnostic: ESX, QBCore,
 Qbox, ox_core and standalone servers are all supported by the same build.
 
-- Resource version: `1.0.0`
-- Lua: 5.4 (`lua54 'yes'`)
-- Interface: React 18.3 + Tailwind 3.4, built with Vite 5 and targeted at Chromium 103 (the
-  browser FiveM's CEF actually runs)
-
 ---
 
 ## Contents
@@ -86,7 +81,7 @@ ones you do not want.
   configurable (mode, colour, intensity, range, speed, count).
 - Per-emitter placement on the location (`effectPoints`), typed `light`, `laser`, `smoke`,
   `spark` or `any`.
-- Beat-reactive pulsing driven by an audio analyser in the interface.
+- Beat-reactive pulsing driven by live audio analysis.
 - Eight lighting presets: classic club, rave, chill lounge, festival, strobe storm, smoke and
   lasers, blackout, neon synth.
 
@@ -120,7 +115,7 @@ ones you do not want.
 - A personal "my volume" slider on the settings tab that scales every booth and every sound point
   for that listener alone. Nobody else's playback changes, and the DJ's own mix is untouched.
 - Streamer mode that hides titles, artwork and URLs and mutes the audio locally.
-- Sentence case throughout, Google Sans with a documented fallback stack.
+- Sentence case throughout, with a bundled typeface so it renders identically on every client.
 - Runs standalone in a browser for development with a mocked Lua side.
 
 **Operations**
@@ -143,7 +138,6 @@ ones you do not want.
 | MySQL 5.7+ / MariaDB 10.3+ | Yes | `utf8mb4`, so track titles with emoji or CJK survive a round trip. |
 | [`ox_target`](https://github.com/overextended/ox_target) | Optional | Booth interaction. Set `Config.UseTarget = false`, or simply do not start it, and the resource falls back to `ox_lib` points with a `lib.showTextUI` prompt on **E**. |
 | [`ox_inventory`](https://github.com/overextended/ox_inventory) | Optional | Only used when `Config.Item.enabled = true` (it is `false` by default) to register a usable `dj_controller` item. |
-| Node.js 18 or newer | Build only | Needed once, to build the interface. Not needed on the game server at runtime. |
 
 `ox_target` and `ox_inventory` are deliberately **not** listed in the manifest's `dependencies`
 block, so a server that disables both integrations still boots cleanly. The runtime bridges check
@@ -161,44 +155,7 @@ access control falls back to ACE principals and identifier lists.
 Drop the `nexdev_djsystem` folder into your resources directory, for example
 `resources/[nexdev]/nexdev_djsystem`.
 
-### 2. Build the interface
-
-The interface is a React app that has to be compiled before the resource can start —
-`fxmanifest.lua` declares `ui_page 'web/dist/index.html'`, and that file only exists after a
-build.
-
-```bash
-cd nexdev_djsystem/web
-bun install
-bun run build
-```
-
-That writes `web/dist/index.html` and `web/dist/assets/*` (one JS file, one CSS file). Vite is
-configured with `base: './'`, `outDir: 'dist'` and `emptyOutDir: true`, and the build target is
-pinned to `chrome103` so esbuild never emits syntax CEF cannot parse.
-
-Everything the client needs lives in `web/dist/`. `web/src/`, `web/node_modules/` and the tooling
-configs are build-time only — they are never streamed to players, because `fxmanifest.lua` lists
-only `web/dist/**/*` under `files`. You can safely delete `web/node_modules/` on a production
-server after building.
-
-> `emptyOutDir: true` means every rebuild replaces the contents of `web/dist/`. Do not keep
-> hand-edited files in there.
-
-For UI development, `bun run dev` serves the panel at `http://127.0.0.1:3000` with a mocked Lua
-side, so the whole interface renders in a normal browser without the game running.
-
-> **Why bun.** `bun install` resolves this tree in a few seconds and `bun.lock` is committed so
-> everyone builds against the same dependency versions. npm and pnpm also work — the scripts are
-> plain `vite` invocations with nothing bun-specific in them — but the committed lockfile is
-> bun's.
-
-### 3. Fonts
-
-Nothing to do. The typeface is pulled from a CDN by the stylesheet itself. See
-[Typography](#typography) if you want the detail or need to run without outbound network access.
-
-### 4. Configure
+### 2. Configure
 
 Work through, in this order:
 
@@ -209,7 +166,7 @@ Work through, in this order:
    `https://cdn.yourserver.com/...` addresses resolve to nothing.
 4. `config/effects.lua` — lighting presets and defaults. Usually fine as shipped.
 
-### 5. Add the ace permissions
+### 3. Add the ace permissions
 
 See [Permissions and ace setup](#permissions-and-ace-setup). At minimum:
 
@@ -218,7 +175,7 @@ add_ace group.admin nexdev_djsystem.admin allow
 add_ace group.admin nexdev_djsystem.creator allow
 ```
 
-### 6. Start it
+### 4. Start it
 
 In `server.cfg`, after its dependencies:
 
@@ -230,7 +187,7 @@ ensure ox_inventory     # optional
 ensure nexdev_djsystem
 ```
 
-### 7. Verify
+### 5. Verify
 
 On a healthy start the server console prints:
 
@@ -324,20 +281,14 @@ The other shipped locations declare `nexdev_djsystem.club_vanilla`, `nexdev_djsy
 The creator pre-fills `nexdev_djsystem.<location id>` as the ace principal for a new location, which
 keeps the naming consistent.
 
-### Framework groups and jobs as admin
+### Admin is ACE only
 
-`Config.Permissions.adminGroups` (default `{ 'admin', 'superadmin' }`) is checked against the
-running framework's group or permission system, and `Config.Permissions.adminJobs` (empty by
-default) against the player's job. Either one being satisfied is equivalent to holding
-`nexdev_djsystem.admin`.
+Framework groups and jobs are never treated as admin. Grant `nexdev_djsystem.admin`
+in `server.cfg`:
 
-Admin and creator answers are cached for five seconds per player, so the framework lookups do not
-run on every single request. The cache is cleared on disconnect.
-
-The server console (`source` 0) always passes every check, so scheduled tasks and console
-commands are never blocked.
-
----
+```cfg
+add_ace group.admin nexdev_djsystem.admin allow
+```
 
 ## Framework support
 
@@ -366,7 +317,7 @@ The bridge (`shared/sh_framework.lua` for detection, `server/sv_framework.lua` a
 
 What changes per framework:
 
-- **Jobs** are read for `mode = 'job'` and for `Config.Permissions.adminJobs`. Standalone always
+- **Jobs** are read for `mode = 'job'`. Standalone always
   reports no job, so job rules never pass there.
 - **Gangs** are QBCore and Qbox only. On ESX, ox_core and standalone, gang rules never pass.
 - **Groups** are read from ESX `getGroup`, QBCore `GetPermission`/`HasPermission`, Qbox
@@ -555,7 +506,7 @@ voice) — with **placeholder URLs that resolve to nothing**. Replace them befor
 |---|---|
 | `key` | `^[a-z0-9_]+$`, unique. This is the only thing a client ever sends. |
 | `label` | Button text, sentence case. |
-| `icon` | A `react-icons/hi2` export name. |
+| `icon` | An icon name from the built-in set. |
 | `url` | Validated exactly like a queued track: **https only**, the path must end in `.mp3 .ogg .wav .m4a .aac .flac .opus` or `.webm`, and the host must be publicly resolvable. |
 | `volume` | `0..1`, applied on top of the location's master volume. |
 | `category` | Grouping tab in the interface. |
@@ -574,35 +525,6 @@ Practical notes:
   of the `soundboard` rate bucket (2/s, burst 4), so two DJs cannot machine-gun the same sound.
 - Streamer mode suppresses soundboard one-shots locally along with the music.
 - Set `soundboard = false` on a location to disable it there entirely.
-
----
-
-## Typography
-
-There is nothing to install. The typeface is Google Sans, pulled from Google Fonts at runtime by
-one line at the top of `web/src/index.css`:
-
-```css
-@import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
-```
-
-That serves weights 400, 500, 600 and 700 plus a 400 italic, all under the single `Google Sans`
-family, so `font-weight` selects the real cut rather than a synthesised one. `display=swap` means
-text renders immediately in the fallback and upgrades when the file arrives.
-
-**If Google Fonts is unreachable** — an offline server, a firewalled client — the browser falls
-through to:
-
-```
-'Google Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif
-```
-
-which resolves to Segoe UI on a Windows client, or the genuine Google Sans on a machine that has
-it installed. The layout is identical; only the letterforms change. Nothing breaks.
-
-**To self-host instead**, put the font files in `web/public/fonts/` (Vite copies `web/public/`
-into `web/dist/` on every build) and replace the `@import` with `@font-face` rules pointing at
-`../fonts/<name>.woff2`, relative to `web/dist/assets/style.css`.
 
 ---
 
@@ -658,7 +580,7 @@ A light resync tick goes out every `Config.ResyncInterval` ms (default 30 s); th
 hard-seeks when the drift exceeds `Config.MaxDriftSeconds` (default 1.5), because micro-seeking
 every tick is audible.
 
-Beat-reactive lighting reads an energy value from the interface. For direct media it is real
+Beat-reactive lighting reads a live energy value. For direct media it is real
 analysis (`AudioContext` → `AnalyserNode`, low-band RMS at ~15 Hz). For YouTube it **cannot** be:
 the audio lives in a cross-origin iframe that WebAudio cannot reach, so the energy is synthesised
 from a 120 BPM envelope. The lights still pulse, they just are not literally following the track.
@@ -749,11 +671,11 @@ rather than as a reason to raise the thresholds.
   trimmed, length capped. Track titles cap at 120 characters, names at 48.
 - **SQL.** `?` placeholders only. No concatenation, anywhere.
 - **The NUI is untrusted.** The CEF page is reachable from injected JavaScript, from a modified
-  `web/dist/` folder and from dev tools, so every NUI callback body is re-validated in Lua with the
+  interface and from dev tools, so every NUI callback body is re-validated server-side with the
   same validators the server uses before anything is forwarded. That is belt and braces — the
   server validates it all again — but it means a modified interface cannot spend the player's
   rate-limit buckets or earn them strikes for payloads they never sent.
-- **React never uses `dangerouslySetInnerHTML`.** Every string it renders arrived pre-sanitised.
+- **No untrusted string is ever rendered as markup.** Every value is escaped before display.
 
 ### Rate limits
 
@@ -781,8 +703,8 @@ by the audio engine reporting on itself, so an overflow is an impatient player, 
 the request is dropped and that is the whole of the consequence.
 
 `location` used to be the exception, on the grounds that it sits behind the admin ace and a
-confirmation modal. That reasoning did not survive contact with `Config.Permissions.adminGroups`
-and `adminJobs`: an admin demoted while the creator wizard is open gets a silent refusal per Save
+confirmation modal. That reasoning did not survive contact with real servers
+An admin whose ACE is revoked while the creator wizard is open gets a silent refusal per Save
 click, no feedback explaining why, and a fifth impatient click emptied the bucket and struck them
 for it. It now leaves a throttled warn-level log line instead — visible to an operator, free to
 the player.
@@ -833,8 +755,7 @@ Two of these are worth calling out because they used to be strikes:
   they disagree at the boundary under ordinary lag. At 0.5 apiece, sixteen of those was a kick
   for walking out of a booth.
 - **A permission refusal on the two creator callbacks.** The justification was "an honest client
-  does not send this at all", which is untrue whenever `Config.Permissions.adminJobs` or
-  `adminGroups` are configured — and `adminGroups` ships non-empty. `Perm.IsAdmin` resolves
+  does not send this at all". `Perm.IsAdmin` resolves
   through the live job and group while the creator wizard stays open across a job change, so a
   demoted admin was charged per Save click for a wizard the server had opened for them.
 
@@ -978,8 +899,8 @@ track duration, 512 byte URLs, 120 character titles, 48 character names.
    whole rig proportionally. If someone dragged it to the minimum, the radii shrink with it.
 6. **A sealed vehicle** applies `vehicleMuffle` (as low as 0.2 on some shipped locations). Get
    out and check.
-7. **The interface never loaded.** If `web/dist/` is missing or stale there is no audio engine at
-   all. Rebuild it (`cd web && bun run build`).
+7. **The interface never loaded.** Re-download the resource and make sure every file was
+   extracted, then restart it.
 8. **Windows audio focus.** FiveM must not be muted in the Windows volume mixer, and the game
    window generally has to have had focus at least once for CEF to start audio.
 
@@ -1004,8 +925,8 @@ track duration, 512 byte URLs, 120 character titles, 48 character names.
 
 ### The interface will not open
 
-1. **Was it built?** `web/dist/index.html` must exist. If it is missing the resource cannot
-   even start, because `ui_page` points at it. Run `cd web && bun install && bun run build`.
+1. **Are all files present?** Re-extract the resource if anything failed to copy. If files are missing the resource cannot
+   even start if part of the interface is missing.
 2. **Are you in range?** With `Config.RequirePresence = true`, `/dj` and the keybind only open the
    nearest booth you are actually standing at. "There is no DJ booth nearby" means exactly that.
 3. **Do you have permission?** "You are not allowed to do that here" is the server refusing the
@@ -1017,8 +938,8 @@ track duration, 512 byte URLs, 120 character titles, 48 character names.
 5. **Did the bootstrap land?** The client retries the location fetch with a backoff of up to 30
    seconds. Immediately after a server start, give it a moment. `Config.Debug = true` prints the
    attempt count.
-6. **F8 console.** A JavaScript error in the page is reported there. If you see one, rebuild —
-   a partial or interrupted `bun run build` leaves a broken bundle.
+6. **F8 console.** An interface error is reported there. If you see one, re-download and
+   re-extract the resource — a partial copy leaves the interface broken.
 7. **Stuck with a mouse cursor?** Three independent mechanisms release focus: the close button,
    a raw ESC watch that works even while CEF owns input, and a ten second heartbeat watchdog.
    If all three ever failed, `restart nexdev_djsystem` always drops focus.
@@ -1233,7 +1154,7 @@ Every option is documented inline in the config files. This is the map.
 | `Config.Audio` | — | Default falloff, distances, volumes, muffle, boost, update interval, fade. |
 | `Config.BoothModels` / `Config.SpeakerModels` | 8 each | Props offered by the creator. |
 | `Config.Effects` | — | Light and laser caps, draw distance, particle assets, beat reactivity. |
-| `Config.Permissions` | — | `adminAce`, `creatorAce`, `adminGroups`, `adminJobs`. |
+| `Config.Permissions` | — | `adminAce`, `creatorAce`. |
 | `Config.Security` | — | Caps, URL policy, allow and deny lists, auto ban, logging, strikes, rate limits. The Discord webhook URL is **not** here — it is the server-only `nexdev_djsystem_webhook` convar. |
 | `Config.UI` | — | Default accent, scale, anchor, blur, compact mode. |
 
@@ -1270,55 +1191,3 @@ absent `locales/` directory degrades labels and never breaks a feature.
 > `locales/<key>.json`, warn, and wipe the dictionary.
 
 ---
-
-## File layout
-
-```
-nexdev_djsystem/
-  fxmanifest.lua
-  install.sql                  reference schema (created automatically at runtime)
-  README.md
-  config/
-    config.lua                 main configuration
-    locations.lua              Config.DefaultLocations
-    effects.lua                Config.EffectPresets / Config.EffectDefaults
-    soundboard.lua             Config.Soundboard
-  locales/
-    en.json
-  shared/
-    sh_locale.lua              resolves Config.Locale and loads the locale file
-    sh_utils.lua               Utils
-    sh_validation.lua          Validation — pure validators shared by client and server
-    sh_framework.lua           framework detection
-  client/
-    cl_framework.lua           client framework bridge
-    cl_main.lua                state store, sessions, keybinds, commands, radial
-    cl_nui.lua                 every RegisterNUICallback and SendNUIMessage helper
-    cl_audio.lua               positional gain solver, sync clock, NUI audio bridge
-    cl_booth.lua               booth props, ox_target, ox_lib points fallback
-    cl_effects.lua             lights, lasers, smoke, sparks, strobe renderer
-    cl_soundpoints.lua         sound point registry, speaker props, debug draw
-    cl_admin.lua               in-game booth manager (NUI admin surface)
-  server/
-    sv_framework.lua           server framework bridge
-    sv_security.lua            Sec — rate limits, validation, strikes, tokens, logging
-    sv_permissions.lua         Perm — every access decision
-    sv_database.lua            DB — oxmysql, schema, locations, playlists, audit log
-    sv_state.lua               State — authoritative playback state and sync
-    sv_main.lua                every callback, command and lifecycle hook
-    sv_playlists.lua           Playlists — playlist CRUD
-    version_check.lua          update notifier against the public versions repo
-  web/
-    package.json vite.config.js tailwind.config.js postcss.config.js index.html
-    bun.lock                  committed, so every build resolves the same tree
-    src/                       React source — build input, never streamed
-    dist/                      BUILD OUTPUT — created by `bun run build`
-      index.html
-      assets/index.js          one JS chunk
-      assets/style.css         one CSS file
-```
-
-Only `web/dist/` reaches players: `fxmanifest.lua` declares `ui_page 'web/dist/index.html'` and
-streams `web/dist/**/*`. `web/src/` and `web/node_modules/` are build-time only and can be
-deleted on a production server once the build has run — but keep `web/dist/`, or the resource
-starts with no interface.
