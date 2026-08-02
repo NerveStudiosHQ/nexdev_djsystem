@@ -407,7 +407,7 @@ export function QueuePanel({ state, permissions, settings }) {
 
                 <RowArt track={entry} redact={streamer} />
 
-                <div className="min-w-0 flex-1">
+                <div className="min-w-0 flex-1 overflow-hidden">
                   <Tooltip label={streamer ? HIDDEN_LABEL : truncate(entry.url, 78)}>
                     <span className="block w-full truncate text-md text-text-hi">
                       {maskTitle(entry.title, streamer)}

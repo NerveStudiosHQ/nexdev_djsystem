@@ -197,7 +197,7 @@ export function App() {
               <Deck state={state} permissions={permissions} settings={settings} />
             </div>
 
-            <div className="flex min-h-0 flex-1 flex-col">
+            <div className="flex min-h-0 min-w-0 flex-1 flex-col">
               {tab === 'queue' ? (
                 <QueuePanel state={state} permissions={permissions} settings={settings} />
               ) : null}
