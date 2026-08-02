@@ -21,7 +21,7 @@ local function isAdmin(src)
     end
 
     local ace = (Config and Config.Permissions and Config.Permissions.adminAce) or 'nexdev_djsystem.admin'
-    local ok, allowed = pcall(IsPlayerAceAllowed, src, ace)
+    local ok, allowed = pcall(IsPlayerAceAllowed, tostring(src), ace)
     return ok and allowed == true
 end
 

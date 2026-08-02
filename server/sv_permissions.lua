@@ -69,7 +69,9 @@ end
 
 local function aceAllowed(src, object)
     if type(object) ~= 'string' or #object == 0 or #object > 128 then return false end
-    local ok, allowed = pcall(IsPlayerAceAllowed, src, object)
+    -- IsPlayerAceAllowed takes the player source as a STRING. Passing the raw
+    -- number makes the native return false for everyone, silently.
+    local ok, allowed = pcall(IsPlayerAceAllowed, tostring(src), object)
     return ok and allowed == true
 end
 

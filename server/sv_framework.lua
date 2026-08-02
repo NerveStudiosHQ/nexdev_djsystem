@@ -640,7 +640,7 @@ function Framework.HasGroup(src, groups)
             local lowered = slower(group)
             if held[lowered] ~= nil then return true end
 
-            local ok, allowed = pcall(IsPlayerAceAllowed, player, ACE_GROUP_PREFIX .. lowered)
+            local ok, allowed = pcall(IsPlayerAceAllowed, tostring(player), ACE_GROUP_PREFIX .. lowered)
             if ok and allowed then return true end
         end
     end
