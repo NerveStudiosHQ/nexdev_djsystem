@@ -333,29 +333,6 @@ function Perm.GetGroup(src)
     return nil
 end
 
-local function hasFrameworkGroup(src, group)
-    local name = Framework and Framework.name or 'standalone'
-
-    if name == 'esx' then
-        return esxGroup(src) == group
-    end
-
-    if name == 'qb' then
-        if qbHasPermission(src, group) then return true end
-        return qbGroup(src) == group
-    end
-
-    if name == 'qbx' then
-        if qbxHasPermission(src, group) then return true end
-        return qbxGroup(src) == group
-    end
-
-    if name == 'ox' then
-        return oxHasGroup(src, group)
-    end
-
-    return false
-end
 
 function Perm.ResolveLocation(locationId)
     if type(locationId) ~= 'string' or #locationId < 3 or #locationId > 48 then return nil end
@@ -398,40 +375,12 @@ function Perm.IsAdmin(src)
     if cached and cached.expires > stamp then return cached.value end
 
     local permissions = (Config and type(Config.Permissions) == 'table') and Config.Permissions or {}
-    local result = false
 
-    if aceAllowed(src, permissions.adminAce or 'nexdev_djsystem.admin') then
-        result = true
-    end
+    -- ACE is the ONLY source of admin. A player's framework group or job is
+    -- state any other resource can write, so authorising from it lets anything
+    -- that can set a group hand out admin. An ACE is server-config only.
+    local result = aceAllowed(src, convarOr('nexdev_djsystem_admin_ace', permissions.adminAce or 'nexdev_djsystem.admin'))
 
-    if not result and type(permissions.adminGroups) == 'table' then
-        for i = 1, #permissions.adminGroups do
-            local group = permissions.adminGroups[i]
-            if type(group) == 'string' and #group > 0 and hasFrameworkGroup(src, slower(group)) then
-                result = true
-                break
-            end
-        end
-    end
-
-    if not result and type(permissions.adminJobs) == 'table' and #permissions.adminJobs > 0 then
-        local job
-        if Framework and type(Framework.GetJob) == 'function' then
-            local ok, value = pcall(Framework.GetJob, src)
-            if ok and type(value) == 'table' then job = value end
-        end
-
-        if job and type(job.name) == 'string' and #job.name > 0 then
-            local name = slower(job.name)
-            for i = 1, #permissions.adminJobs do
-                local entry = permissions.adminJobs[i]
-                if type(entry) == 'string' and slower(entry) == name then
-                    result = true
-                    break
-                end
-            end
-        end
-    end
 
     adminCache[src] = { value = result, expires = stamp + CACHE_TTL_MS }
     return result

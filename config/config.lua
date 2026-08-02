@@ -49,7 +49,7 @@ Config.Command = 'dj'
 -- anchor (or one of its sound points) to open and keep a session.
 --
 -- When false the presence requirement is lifted FOR ADMINISTRATORS AND CREATORS ONLY — anyone
--- matching Config.Permissions.adminAce / adminGroups / adminJobs or creatorAce — so they can
+-- matching Config.Permissions.adminAce or creatorAce — so they can
 -- drive a booth from anywhere. Every other player is still measured against the booth, both when
 -- they open a session and on every later request, because lifting it for everybody would put
 -- every booth on the map under the remote control of every connected player.
@@ -254,12 +254,6 @@ Config.Permissions = {
     -- ACE principal granting access to the in-game location creator.
     --   add_ace group.admin nexdev_djsystem.creator allow
     creatorAce = 'nexdev_djsystem.creator',
-
-    -- Framework groups treated as admin (ESX group / QB permission level).
-    adminGroups = { 'admin', 'superadmin' },
-
-    -- Framework jobs treated as admin, e.g. { 'police' }. Empty by default.
-    adminJobs = {},
 }
 
 -- -------------------------------------------------------------------------------------------
@@ -426,5 +420,5 @@ Config.UI = {
     -- text and a dark one gets white — any colour stays legible.
     --
     -- Invalid values fall back to the built-in default rather than breaking the interface.
-    accent = '#7c5cff',
+    accent = '#ff5c5c',
 }

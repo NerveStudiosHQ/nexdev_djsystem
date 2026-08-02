@@ -39,7 +39,7 @@
                  actions     required tier per action:
                                 'open'  anyone in range
                                 'dj'    passes the mode check above
-                                'admin' Config.Permissions.adminAce / adminGroups only
+                                'admin' Config.Permissions.adminAce only
                              keys: control, queue, effects, soundboard, playlists
     effects      full effects table — see config/effects.lua for the field documentation
     effectPoints 0..Config.Security.maxEffectPoints entries of
