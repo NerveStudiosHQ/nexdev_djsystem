@@ -606,3 +606,30 @@ function Perm.CanDelete(src, locationId)
 
     return location.persistent == true
 end
+
+-- Diagnostic: prints exactly what the server sees when it evaluates your admin
+-- ACE. Run in-game as `/djperms`, or from the server console as `djperms <id>`.
+-- Output goes to the server console.
+RegisterCommand('djperms', function(source, args)
+    local src = source
+    if src == 0 then
+        src = tonumber(args and args[1] or '') or 0
+        if src == 0 then
+            print('^3[nexdev_djsystem]^7 usage from console: djperms <playerId>')
+            return
+        end
+    end
+
+    local permissions = (Config and type(Config.Permissions) == 'table') and Config.Permissions or {}
+    local adminObj = convarOr('nexdev_djsystem_admin_ace', permissions.adminAce or 'nexdev_djsystem.admin')
+    local creatorObj = convarOr('nexdev_djsystem_creator_ace', permissions.creatorAce or 'nexdev_djsystem.creator')
+
+    local name = GetPlayerName(src) or '?'
+    print(('^5[nexdev_djsystem]^7 ace report for ^5%s^7 (id %s)'):format(name, tostring(src)))
+    print(('  convar nexdev_djsystem_admin_ace   = %q'):format(GetConvar('nexdev_djsystem_admin_ace', '<unset>')))
+    print(('  convar nexdev_djsystem_creator_ace = %q'):format(GetConvar('nexdev_djsystem_creator_ace', '<unset>')))
+    print(('  admin ace object checked   = %q -> %s'):format(adminObj, tostring(IsPlayerAceAllowed(tostring(src), adminObj))))
+    print(('  creator ace object checked = %q -> %s'):format(creatorObj, tostring(IsPlayerAceAllowed(tostring(src), creatorObj))))
+    print(('  Perm.IsAdmin   = %s'):format(tostring(Perm.IsAdmin(src))))
+    print(('  Perm.IsCreator = %s'):format(tostring(Perm.IsCreator(src))))
+end, false)
