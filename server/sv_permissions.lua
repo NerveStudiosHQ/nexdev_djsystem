@@ -73,6 +73,18 @@ local function aceAllowed(src, object)
     return ok and allowed == true
 end
 
+--- Reads a server convar, falling back to the Config value when unset. Lets an
+--- ACE principal be set from server.cfg without editing config.lua:
+---   setr nexdev_djsystem_admin_ace "nexdev_djsystem.admin"
+---@param name string Convar name
+---@param fallback string Value from Config.Permissions
+---@return string
+local function convarOr(name, fallback)
+    local ok, value = pcall(GetConvar, name, '')
+    if ok and type(value) == 'string' and #value > 0 then return value end
+    return fallback
+end
+
 local function resourceRunning(resource)
     local ok, state = pcall(GetResourceState, resource)
     return ok and (state == 'started' or state == 'starting')
@@ -436,7 +448,7 @@ function Perm.IsCreator(src)
     if cached and cached.expires > stamp then return cached.value end
 
     local permissions = (Config and type(Config.Permissions) == 'table') and Config.Permissions or {}
-    local result = aceAllowed(src, permissions.creatorAce or 'nexdev_djsystem.creator')
+    local result = aceAllowed(src, convarOr('nexdev_djsystem_creator_ace', permissions.creatorAce or 'nexdev_djsystem.creator'))
 
     creatorCache[src] = { value = result, expires = stamp + CACHE_TTL_MS }
     return result
