@@ -619,7 +619,7 @@ RegisterCommand('djperms', function(source, args)
     if src == 0 then
         src = tonumber(args and args[1] or '') or 0
         if src == 0 then
-            print('^3[nexdev_djsystem]^7 usage from console: djperms <playerId>')
+            print('[nexdev_djsystem] usage from console: djperms <playerId>')
             return
         end
     end
@@ -629,7 +629,7 @@ RegisterCommand('djperms', function(source, args)
     local creatorObj = convarOr('nexdev_djsystem_creator_ace', permissions.creatorAce or 'nexdev_djsystem.creator')
 
     local name = GetPlayerName(src) or '?'
-    print(('^5[nexdev_djsystem]^7 ace report for ^5%s^7 (id %s)'):format(name, tostring(src)))
+    print(('[nexdev_djsystem] ace report for %s (id %s)'):format(name, tostring(src)))
     print(('  convar nexdev_djsystem_admin_ace   = %q'):format(GetConvar('nexdev_djsystem_admin_ace', '<unset>')))
     print(('  convar nexdev_djsystem_creator_ace = %q'):format(GetConvar('nexdev_djsystem_creator_ace', '<unset>')))
     print(('  admin ace object checked   = %q -> %s'):format(adminObj, tostring(aceAllowed(src, adminObj))))
